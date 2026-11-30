@@ -402,6 +402,20 @@ const globalMenuHTML = `
         <a href="about.html">ℹ️ About Us</a>
     </div>
 
+    <style>
+        .fmp-channel-strip{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:linear-gradient(100deg,#064e3b,#065f46);color:#ecfdf5;text-align:center;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-bottom:1px solid #34d399}
+        .fmp-channel-strip strong{color:#fff;font-weight:900}
+        .fmp-channel-strip .fmp-channel-btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 15px;border-radius:999px;background:#25d366;color:#fff;text-decoration:none;font-weight:900;white-space:nowrap}
+        .fmp-channel-strip .fmp-group-btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border:1px solid #a7f3d0;border-radius:999px;color:#ecfdf5;text-decoration:none;font-weight:800;white-space:nowrap}
+        .fmp-channel-strip a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+        @media(max-width:600px){.fmp-channel-strip{gap:7px;padding:9px 10px;font-size:11px}.fmp-channel-strip .fmp-channel-btn,.fmp-channel-strip .fmp-group-btn{padding:7px 10px;font-size:11px}}
+    </style>
+    <div class="fmp-channel-strip" role="region" aria-label="WhatsApp property updates">
+        <span>📢 <strong>Get Faridabad property updates first</strong> — new launches, prices &amp; project news</span>
+        <a class="fmp-channel-btn" href="https://whatsapp.com/channel/0029Vb7cMSv8fewwCtHsRn02" target="_blank" rel="noopener noreferrer" aria-label="Follow Faridabad Property Advisor WhatsApp Channel">★ Follow WhatsApp Channel</a>
+        <a class="fmp-group-btn" href="https://chat.whatsapp.com/EQy91TElgK478ARjLKWriF?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" aria-label="Join Upcoming Projects WhatsApp Group">Join Group</a>
+    </div>
+
     <div class="news-ticker">
         <marquee scrollamount="5">🆕 EMERALD SECTOR 97: Upcoming Sector 97! Luxury 2 BHK 1100 sq ft & 3 BHK 1500 sq ft Floors. 📞 98188 11971</marquee>
     </div>
