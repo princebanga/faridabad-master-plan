@@ -162,7 +162,7 @@ const globalMenuHTML = `
                 </li>
                 
              <li class="dropdown">
-                    <a href="javascript:void(0)" class="dropbtn">Group Housing + Affordable ▾</a>
+                    <a href="javascript:void(0)" class="dropbtn">Homes & Apartments ▾</a>
 
                     <div class="dropdown-content">
                         <div class="sub-dropdown">
@@ -293,8 +293,8 @@ const globalMenuHTML = `
     </nav>
     <div class="mobile-menu-panel" id="mobile-menu-panel" aria-label="Mobile navigation">
         <a href="index.html">🏠 Home</a>
-        <a href="3-bhk-flats-in-faridabad.html">🏠 3 BHK Flats in Faridabad</a>
-        <a href="4-bhk-flats-in-faridabad.html">✨ Premium 4 BHK Flats in Faridabad</a>
+        <a href="flats-in-faridabad.html">🏠 Flats in Faridabad – All Homes</a>\n        <a href="3-bhk-flats-in-faridabad.html">🏠 3 BHK Flats in Faridabad</a>
+        <a href="4-bhk-flats-in-faridabad.html">✨ Premium 4 BHK Flats in Faridabad</a>\n        <a href="tarang-atlantis-sector-31-faridabad.html">🚇 Tarang Atlantis – Sector 31</a>
         <details class="mobile-education-links">
             <summary style="color:#f8fafc;padding:11px 8px;font-weight:700;cursor:pointer">📚 Education & Research — Browse by Topic</summary>
             <details class="mobile-education-group">
