@@ -166,6 +166,9 @@ const globalMenuHTML = `
 
                     <div class="dropdown-content">
                         <div class="sub-dropdown">
+                            <a href="flats-in-faridabad.html">Flats in Faridabad – All Configurations</a>
+                        </div>
+                        <div class="sub-dropdown">
                             <a href="javascript:void(0)">Ongoing Projects <span class="sub-arrow">▸</span></a>
                             <div class="sub-dropdown-content">
                                 <a href="3-bhk-flats-in-faridabad.html">3 BHK Flats in Faridabad – All Budgets</a>
@@ -293,8 +296,10 @@ const globalMenuHTML = `
     </nav>
     <div class="mobile-menu-panel" id="mobile-menu-panel" aria-label="Mobile navigation">
         <a href="index.html">🏠 Home</a>
-        <a href="flats-in-faridabad.html">🏠 Flats in Faridabad – All Homes</a>\n        <a href="3-bhk-flats-in-faridabad.html">🏠 3 BHK Flats in Faridabad</a>
-        <a href="4-bhk-flats-in-faridabad.html">✨ Premium 4 BHK Flats in Faridabad</a>\n        <a href="tarang-atlantis-sector-31-faridabad.html">🚇 Tarang Atlantis – Sector 31</a>
+        <a href="flats-in-faridabad.html">🏠 Flats in Faridabad – All Homes</a>
+        <a href="3-bhk-flats-in-faridabad.html">🏠 3 BHK Flats in Faridabad</a>
+        <a href="4-bhk-flats-in-faridabad.html">✨ Premium 4 BHK Flats in Faridabad</a>
+        <a href="tarang-atlantis-sector-31-faridabad.html">🚇 Tarang Atlantis – Sector 31</a>
         <details class="mobile-education-links">
             <summary style="color:#f8fafc;padding:11px 8px;font-weight:700;cursor:pointer">📚 Education & Research — Browse by Topic</summary>
             <details class="mobile-education-group">
