@@ -16,11 +16,11 @@ interface HomePageProps {
 }
 
 const PROJECT_BANNER_IMAGES: Record<string, string> = {
-  "dameera-city-121": "/assets/banners/Dameera%20City%20Sec-121.png",
-  "emerald-gardenia-sector-97": "/assets/banners/Emerald%20Gardenia%20Sector%2097.png",
-  "bptp-skynest-80": "/assets/banners/BPTP%20Skynest.png",
-  "emerald-highrise-97": "/assets/banners/Emerald%20sec-97%20High%20rise.png",
-  "mansha-senior-living-119": "/assets/banners/Mansha%20Senior%20living%20sec-119.png",
+  "dameera-city-121": "https://wsrv.nl/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprincebanga%2Ffaridabad-master-plan%2Fmain%2Fpublic%2Fassets%2Fbanners%2FDameera%2520City%2520Sec-121.png&w=1200&output=webp&q=78",
+  "emerald-gardenia-sector-97": "https://wsrv.nl/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprincebanga%2Ffaridabad-master-plan%2Fmain%2Fpublic%2Fassets%2Fbanners%2FEmerald%2520Gardenia%2520Sector%252097.png&w=1200&output=webp&q=78",
+  "bptp-skynest-80": "https://wsrv.nl/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprincebanga%2Ffaridabad-master-plan%2Fmain%2Fpublic%2Fassets%2Fbanners%2FBPTP%2520Skynest.png&w=1200&output=webp&q=78",
+  "emerald-highrise-97": "https://wsrv.nl/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprincebanga%2Ffaridabad-master-plan%2Fmain%2Fpublic%2Fassets%2Fbanners%2FEmerald%2520sec-97%2520High%2520rise.png&w=1200&output=webp&q=78",
+  "mansha-senior-living-119": "https://wsrv.nl/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprincebanga%2Ffaridabad-master-plan%2Fmain%2Fpublic%2Fassets%2Fbanners%2FMansha%2520Senior%2520living%2520sec-119.png&w=1200&output=webp&q=78",
 };
 
 type AutoProjectRowProps = {
