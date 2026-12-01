@@ -15,6 +15,14 @@ interface HomePageProps {
   onSelectProject: (project: PropertyProject) => void;
 }
 
+const PROJECT_BANNER_IMAGES: Record<string, string> = {
+  "dameera-city-121": "/assets/banners/Dameera%20City%20Sec-121.png",
+  "emerald-gardenia-sector-97": "/assets/banners/Emerald%20Gardenia%20Sector%2097.png",
+  "bptp-skynest-80": "/assets/banners/BPTP%20Skynest.png",
+  "emerald-highrise-97": "/assets/banners/Emerald%20sec-97%20High%20rise.png",
+  "mansha-senior-living-119": "/assets/banners/Mansha%20Senior%20living%20sec-119.png",
+};
+
 type AutoProjectRowProps = {
   title: string;
   eyebrow: string;
@@ -53,13 +61,23 @@ const AutoProjectRow: React.FC<AutoProjectRowProps> = ({ title, eyebrow, descrip
             {visible.map(project => (
               <button key={project.id} type="button" onClick={() => onSelectProject(project)} className="group text-left overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-teal-500">
                 <div className="relative aspect-[16/9] overflow-hidden bg-neutral-100">
-                  <img src={project.image?.toLowerCase().endsWith('.pdf') ? '/assets/aistudio/anantya-true-habitat-sector-110a-faridabad-site_0be08361.jpg' : project.image} alt={`${project.name}, ${project.sector}, Faridabad`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/75 via-transparent to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-neutral-950/45 px-3 py-1 text-[10px] font-semibold tracking-wide text-white backdrop-blur-md">{project.status}</span>
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <div className="text-[11px] text-white/80">{project.sector} · {project.developer}</div>
-                    <div className="mt-1 text-xl sm:text-2xl font-bold tracking-tight">{project.name}</div>
-                  </div>
+                  <img
+                    src={PROJECT_BANNER_IMAGES[project.id] || (project.image?.toLowerCase().endsWith('.pdf') ? '/assets/aistudio/anantya-true-habitat-sector-110a-faridabad-site_0be08361.jpg' : project.image)}
+                    alt={`${project.name} banner, ${project.sector}, Faridabad`}
+                    loading="lazy"
+                    decoding="async"
+                    className={`h-full w-full transition-transform duration-[1400ms] ease-out group-hover:scale-[1.025] ${PROJECT_BANNER_IMAGES[project.id] ? 'object-contain bg-neutral-50' : 'object-cover'}`}
+                  />
+                  {!PROJECT_BANNER_IMAGES[project.id] && (
+                    <>
+                      <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/75 via-transparent to-transparent" />
+                      <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-neutral-950/45 px-3 py-1 text-[10px] font-semibold tracking-wide text-white backdrop-blur-md">{project.status}</span>
+                      <div className="absolute bottom-4 left-4 right-4 text-white">
+                        <div className="text-[11px] text-white/80">{project.sector} · {project.developer}</div>
+                        <div className="mt-1 text-xl sm:text-2xl font-bold tracking-tight">{project.name}</div>
+                      </div>
+                    </>
+                  )}
                 </div>
                 <div className="flex items-center justify-between gap-3 p-4">
                   <div className="min-w-0"><div className="text-sm font-bold text-neutral-900">{project.price}</div><p className="mt-1 text-xs text-neutral-500 line-clamp-1">{project.configurations?.[0] || project.description}</p></div>
