@@ -34,8 +34,8 @@ export const PropertiesPage: React.FC<PropertiesPageProps> = ({
     }
   }, [selectedProjectFromHome, initialProjectId]);
 
-  const categories = ['All', 'High-Rise', 'Plots', 'Low-Rise', 'Affordable', 'Commercial'];
-  const statuses = ['All', 'RERA Approved', 'Approved & OC Received', 'LOI Received', 'Ongoing', 'Upcoming', 'Extension Applied'];
+  const categories = ['All', 'High-Rise', 'Plots', 'Low-Rise', 'Affordable', 'Commercial', 'Industrial'];
+  const statuses = ['All', 'RERA Approved', 'Approved & OC Received', 'LOI Received', 'Ongoing', 'Upcoming', 'Extension Applied', 'Conditional Approval'];
   
   const sectors = ['All', ...Array.from(new Set(ALL_PROJECTS.map(p => p.sector)))];
 
