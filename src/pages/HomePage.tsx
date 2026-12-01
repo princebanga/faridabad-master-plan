@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { 
   Search, ArrowRight, ShieldCheck, MapPin, Building2, 
   Compass, FileText, BookOpen, Calculator, Download, ExternalLink,
@@ -8,7 +8,39 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ALL_PROJECTS, PropertyProject } from '../data/projectsData';
 import { OFFICIAL_DOCUMENTS } from '../data/documentsData';
 import { SECTORS_DATA } from '../data/sectorsData';
-import { Cityscape3D } from '../components/Cityscape3D';
+const LazyCityscape3D = React.lazy(() => import('../components/Cityscape3D').then(module => ({ default: module.Cityscape3D })));
+
+const DeferredCityscape3D: React.FC<{ onSelectProjectName: (projectName: string) => void }> = ({ onSelectProjectName }) => {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    if (!('IntersectionObserver' in window)) { setIsNearViewport(true); return; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setIsNearViewport(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '500px 0px' });
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={hostRef} className="min-h-[360px] rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800">
+      {isNearViewport ? (
+        <Suspense fallback={<div className="min-h-[360px] flex items-center justify-center text-sm text-neutral-400">Loading interactive 3D city view…</div>}>
+          <LazyCityscape3D onSelectProjectName={onSelectProjectName} />
+        </Suspense>
+      ) : (
+        <div className="min-h-[360px] flex flex-col items-center justify-center gap-3 text-center text-neutral-400 px-6">
+          <span className="text-sm font-semibold text-neutral-200">Interactive Greater Faridabad 3D map</span>
+          <span className="text-xs">The 3D experience loads when you reach this section.</span>
+        </div>
+      )}
+    </div>
+  );
+};
 
 interface HomePageProps {
   onNavigate: (page: string, params?: Record<string, string>) => void;
@@ -213,8 +245,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
             transition={{ duration: 0.8, delay: 0.2 }}
             className="max-w-2xl mx-auto text-base sm:text-lg text-neutral-300 font-normal leading-relaxed text-balance"
           >
-            The single authoritative gateway to Faridabad’s Master Plan 2031, Haryana RERA public records, 
-            verified residential and plotted projects, draw results, and impartial buyer due diligence.
+            Explore Faridabad’s Master Plan 2031, Haryana RERA public records, residential plots, 3 & 4 BHK homes, project details and practical buyer due-diligence guides.
           </motion.p>
 
           {/* Master Search Bar with Live Typeahead Results */}
@@ -320,8 +351,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
             className="pt-8 border-t border-neutral-900 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto text-center"
           >
             <div className="p-3 rounded-xl bg-neutral-900/40 border border-neutral-800/60">
-              <div className="text-2xl font-extrabold text-white">7 Pages</div>
-              <div className="text-xs text-neutral-400 mt-1">Consolidated Architecture</div>
+              <div className="text-2xl font-extrabold text-white">6 Research Hubs</div>
+              <div className="text-xs text-neutral-400 mt-1">Connected property guides</div>
             </div>
             <div className="p-3 rounded-xl bg-neutral-900/40 border border-neutral-800/60">
               <div className="text-2xl font-extrabold text-teal-400 font-mono">100+ Records</div>
@@ -332,8 +363,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               <div className="text-xs text-neutral-400 mt-1">Statutory Maps & Zoning</div>
             </div>
             <div className="p-3 rounded-xl bg-neutral-900/40 border border-neutral-800/60">
-              <div className="text-2xl font-extrabold text-emerald-400">100% Real Data</div>
-              <div className="text-xs text-neutral-400 mt-1">Developer & TCP Sources</div>
+              <div className="text-2xl font-extrabold text-emerald-400">Official Sources</div>
+              <div className="text-xs text-neutral-400 mt-1">RERA & planning references</div>
             </div>
           </motion.div>
 
@@ -357,7 +388,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
         </div>
 
         {/* 3D Model Component */}
-        <Cityscape3D onSelectProjectName={handleSelectFrom3D} />
+        <DeferredCityscape3D onSelectProjectName={handleSelectFrom3D} />
       </section>
 
       {/* 3. SIX GATEWAY PATHWAYS (To the other 6 pages) */}
@@ -543,9 +574,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               <div className="mt-5 flex flex-wrap gap-3"><span className="rounded-lg bg-amber-300 px-4 py-2 text-sm font-bold text-neutral-950">View Project Details →</span><span className="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold text-white">Builder pricing &amp; resale</span></div>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-white">
-              <div className="text-xs uppercase tracking-widest text-amber-200">Indicative builder rates after 5% discount</div>
-              <div className="mt-3 grid grid-cols-2 gap-4"><div><div className="text-2xl font-bold">₹5,795</div><div className="text-xs text-neutral-400">/sq.ft. from ₹6,100</div></div><div><div className="text-2xl font-bold">₹6,175</div><div className="text-xs text-neutral-400">/sq.ft. from ₹6,500</div></div></div>
-              <div className="mt-4 border-t border-white/10 pt-3 text-sm text-neutral-300">Resale premium indicative: ₹20–30 lakh. Confirm unit-wise dues and availability.</div>
+              <div className="text-xs uppercase tracking-widest text-amber-200">Fresh inventory · advisor-shared rate</div>
+              <div className="mt-3"><div className="text-2xl font-bold">₹8,500</div><div className="text-xs text-neutral-300">/sq.ft. base rate + ₹480/sq.ft. EDC/IDC</div></div>
+              <div className="mt-4 border-t border-white/10 pt-3 text-sm text-neutral-300">Add applicable 5% GST and confirm all charges, unit availability and final price in the latest written cost sheet.</div>
             </div>
           </div>
         </a>
@@ -567,7 +598,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
 
       {/* 5. EDUCATION & RESEARCH — editorial auto-fade feature */}
       <EducationResearchShowcase onNavigate={onNavigate} />
-      <div className="max-w-7xl mx-auto -mt-16 px-4 sm:px-6 lg:px-8 flex flex-wrap gap-3"><a href="/plots-in-faridabad.html" className="text-xs font-semibold text-teal-700 hover:text-teal-900">Plots in Faridabad · Research Guide →</a><a href="/upcoming.html" className="text-xs font-semibold text-teal-700 hover:text-teal-900">Upcoming Projects · Research Watch →</a></div>
+      <div className="max-w-7xl mx-auto -mt-16 px-4 sm:px-6 lg:px-8 flex flex-wrap gap-3">
+          <a href="/flats-in-faridabad.html" className="text-xs font-semibold text-teal-700 hover:text-teal-900">Flats in Faridabad →</a>
+          <a href="/3-bhk-flats-in-faridabad.html" className="text-xs font-semibold text-teal-700 hover:text-teal-900">3 BHK Flats in Faridabad →</a>
+          <a href="/4-bhk-flats-in-faridabad.html" className="text-xs font-semibold text-teal-700 hover:text-teal-900">4 BHK Flats in Faridabad →</a>
+          <a href="/plots-in-faridabad.html" className="text-xs font-semibold text-teal-700 hover:text-teal-900">Plots in Faridabad →</a>
+          <a href="/property-in-sector-97-faridabad.html" className="text-xs font-semibold text-teal-700 hover:text-teal-900">Sector 97 Property Guide →</a>
+          <a href="/upcoming.html" className="text-xs font-semibold text-teal-700 hover:text-teal-900">Upcoming Projects →</a>
+        </div>
 
       {/* 5. MASTER PLAN & INFRASTRUCTURE ACCORDION BANNER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
