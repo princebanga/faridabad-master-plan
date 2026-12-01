@@ -85,8 +85,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, setActivePage }) => 
                 <a href="/advitya-puram-industrial-plots-sohna.html" className="block rounded-lg px-3 py-2.5 text-sm text-amber-300 hover:bg-neutral-800">Advitya Puram · Industrial Plots · Sohna</a>
               </Dropdown>
               <Dropdown label="Group Housing" active={activePage === 'properties'}>
-              </Dropdown>
-              <Dropdown label="Group Housing" active={activePage === 'properties'}>
                 <DropLink label="Explore Group Housing Projects" page="properties" />
                 <a href="/tarang-atlantis-sector-31-faridabad.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Tarang Atlantis · Sector 31 · 3 & 4 BHK + Resale</a>
                 <a href="/emerald-sector-87-faridabad.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Emerald Low-Rise · Sector 87 · MDPS Side</a>
