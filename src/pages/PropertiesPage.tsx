@@ -35,7 +35,7 @@ export const PropertiesPage: React.FC<PropertiesPageProps> = ({
   }, [selectedProjectFromHome, initialProjectId]);
 
   const categories = ['All', 'High-Rise', 'Plots', 'Low-Rise', 'Affordable', 'Commercial'];
-  const statuses = ['All', 'RERA Approved', 'Approved & OC Received', 'LOI Received', 'Ongoing', 'Upcoming'];
+  const statuses = ['All', 'RERA Approved', 'Approved & OC Received', 'LOI Received', 'Ongoing', 'Upcoming', 'Extension Applied'];
   
   const sectors = ['All', ...Array.from(new Set(ALL_PROJECTS.map(p => p.sector)))];
 
@@ -405,6 +405,17 @@ export const PropertiesPage: React.FC<PropertiesPageProps> = ({
 
               {/* External Media & Tour Links */}
               <div className="flex flex-wrap gap-3 pt-2">
+                {activeProject.projectUrl && (
+                  <a
+                    href={activeProject.projectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 bg-teal-700 text-white rounded-xl text-xs font-semibold hover:bg-teal-800 transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span>View Emerald Heights Source Page</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
                 {activeProject.virtualTour360 && (
                   <a
                     href={activeProject.virtualTour360}
