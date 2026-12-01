@@ -71,15 +71,21 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, setActivePage }) => 
               <button onClick={() => navigate('home')} className={linkClass('home')}>Home</button>
               <Dropdown label="Plots" active={activePage === 'properties'}>
                 <DropLink label="Explore Plots & Properties" page="properties" />
+                <a href="/gulmohar-maple.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Emerald Gulmohar · Sector 97</a>
+                <a href="/townfit-project.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Townfit 70 · Sector 70</a>
+                <a href="/dameera.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">DaMeera City · Sector 121</a>
                 <DropLink label="Sector-wise Property Listings" page="maps" />
               </Dropdown>
               <Dropdown label="Group Housing" active={activePage === 'properties'}>
                 <DropLink label="Explore Group Housing Projects" page="properties" />
                 <a href="/tarang-atlantis-sector-31-faridabad.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Tarang Atlantis · Sector 31 · 3 & 4 BHK + Resale</a>
+                <a href="/emerald-sector-87-faridabad.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Emerald Low-Rise · Sector 87 · MDPS Side</a>
+                <a href="/upcoming-emerald-high-rise-2bhk-3bhk.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Emerald Highrise · Sector 97</a>
               </Dropdown>
               <Dropdown label="Affordable Housing" active={activePage === 'affordable-housing'}>
                 <DropLink label="Affordable Housing Overview" page="affordable-housing" />
                 <DropLink label="Affordable Projects" page="affordable-housing" hash="projects" />
+                <a href="/dreamscape-affordable-project.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">DREAMSCAPE · Sector 112 · HRERA 4396</a>
                 <DropLink label="Cost Calculator" page="affordable-housing" hash="calculator" />
                 <DropLink label="Payment Plan" page="affordable-housing" hash="payment-plan" />
                 <DropLink label="Policy & Buyer Preferences" page="affordable-housing" hash="policy" />
@@ -115,13 +121,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, setActivePage }) => 
             <button onClick={() => navigate('home')} className="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-neutral-300 hover:bg-neutral-800">Home</button>
             <details className="group rounded-lg">
               <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-neutral-200">Plots <ChevronDown className="w-4 h-4" /></summary>
-              <div className="pl-3"><button onClick={() => navigate('properties')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Explore Plots & Properties</button><button onClick={() => navigate('maps')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Sector-wise Listings</button></div>
+              <div className="pl-3"><button onClick={() => navigate('properties')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Explore Plots & Properties</button><a href="/gulmohar-maple.html" className="block px-3 py-2 text-sm text-neutral-400">Emerald Gulmohar · Sector 97</a><a href="/townfit-project.html" className="block px-3 py-2 text-sm text-neutral-400">Townfit 70 · Sector 70</a><a href="/dameera.html" className="block px-3 py-2 text-sm text-neutral-400">DaMeera City · Sector 121</a><button onClick={() => navigate('maps')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Sector-wise Listings</button></div>
             </details>
-            <details className="group rounded-lg"><summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-neutral-200">Group Housing <ChevronDown className="w-4 h-4" /></summary><div className="pl-3"><button onClick={() => navigate('properties')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Explore Group Housing Projects</button><a href="/tarang-atlantis-sector-31-faridabad.html" className="block px-3 py-2 text-sm text-teal-300">Tarang Atlantis · Sector 31 · 3 &amp; 4 BHK + Resale</a></div></details>
+            <details className="group rounded-lg"><summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-neutral-200">Group Housing <ChevronDown className="w-4 h-4" /></summary><div className="pl-3"><button onClick={() => navigate('properties')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Explore Group Housing Projects</button><a href="/tarang-atlantis-sector-31-faridabad.html" className="block px-3 py-2 text-sm text-teal-300">Tarang Atlantis · Sector 31 · 3 &amp; 4 BHK + Resale</a><a href="/emerald-sector-87-faridabad.html" className="block px-3 py-2 text-sm text-neutral-400">Emerald Low-Rise · Sector 87 · MDPS Side</a><a href="/upcoming-emerald-high-rise-2bhk-3bhk.html" className="block px-3 py-2 text-sm text-neutral-400">Emerald Highrise · Sector 97</a></div></details>
             <details className="group rounded-lg">
               <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-neutral-200">Affordable Housing <ChevronDown className="w-4 h-4" /></summary>
               <div className="pl-3">
-                <button onClick={() => navigate('affordable-housing')} className="block w-full text-left px-3 py-2 text-sm text-teal-300">Overview</button>
+                <button onClick={() => navigate('affordable-housing')} className="block w-full text-left px-3 py-2 text-sm text-teal-300">Overview</button><a href="/dreamscape-affordable-project.html" className="block px-3 py-2 text-sm text-neutral-400">DREAMSCAPE · Sector 112</a>
                 {['Projects|projects','Cost Calculator|calculator','Payment Plan|payment-plan','Policy & Buyer Preferences|policy','Draw Results|draw-results','FAQs|faqs'].map(item => { const [label, hash] = item.split('|'); return <button key={hash} onClick={() => navigate('affordable-housing', hash)} className="block w-full text-left px-3 py-2 text-sm text-neutral-400 hover:text-teal-300">{label}</button>; })}
               </div>
             </details>
