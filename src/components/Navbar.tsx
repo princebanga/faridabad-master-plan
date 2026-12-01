@@ -141,6 +141,21 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, setActivePage }) => 
                   <a href="/faridabad-vs-noida-greater-noida-property-investment.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Faridabad vs Noida Property Comparison</a>
                   <a href="/faridabad-master-plan-2031.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Faridabad Master Plan 2031 Guide</a>
                   <a href="/faridabad-map-video-education.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Maps & Connectivity Education</a>
+                  <div className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-teal-400">More Project Pages & Updates</div>
+                  <a href="/bptp-skynest-sector-80-faridabad.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">BPTP SkyNest · Sector 80</a>
+                  <a href="/mansha-senior-living-sector-119-faridabad.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Mansha Senior Living · Sector 119</a>
+                  <a href="/silicon-valley-project.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Silicon Valley Project</a>
+                  <a href="/mdps.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">MDPS Reference</a>
+                  <a href="/emerald1.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Emerald Project Information</a>
+                  <a href="/dameera1.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">DaMeera City Additional Information</a>
+                  <a href="/runningprojects.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Ongoing Group Housing Projects</a>
+                  <a href="/anantya-draw-result-2026.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Anantya Draw Results</a>
+                  <a href="/soha-olivehomes-draw-result.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Soha Olive Homes Draw Results</a>
+                  <a href="/adore-legend-2-location-review-pros-cons-form-guide.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Adore Legend-II Location Review</a>
+                  <a href="/adore-legend-ii-sector-119-brochure.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Adore Legend-II Brochure</a>
+                  <a href="/compare.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Affordable Project Comparison</a>
+                  <a href="/video.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Property Videos</a>
+                  <a href="/up.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Property Updates</a>
                 </div>
               </Dropdown>
               <button onClick={() => navigate('resources')} className={linkClass('resources')}>Resources</button>
