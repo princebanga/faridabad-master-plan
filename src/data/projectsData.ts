@@ -438,6 +438,28 @@ export const ALL_PROJECTS: PropertyProject[] = [
     contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20verified%20details%20and%20current%20availability%20for%20Maulshree%20Heights%20Sector%2084."
   },
   {
+    id: "dreamscape-affordable-4396",
+    name: "DREAMSCAPE",
+    developer: "Promoter details: verify on official Haryana RERA record",
+    sector: "Faridabad",
+    location: "Faridabad · verify exact project address on Haryana RERA",
+    category: "Affordable",
+    price: "Current price and availability: confirm from the latest official cost sheet",
+    status: "RERA Approved",
+    reraNumber: "Haryana RERA project reference 4396",
+    reraUrl: "https://haryanarera.gov.in/view_project/searchprojectDetail/4396",
+    configurations: ["2 BHK apartments", "3 BHK apartments"],
+    keyHighlights: [
+      "Official Haryana RERA project preview and status lookup linked for reference 4396",
+      "Uploaded HRERA documents include the payment plan and 2 BHK / 3 BHK unit and tower schedule",
+      "Check the latest project record, approved plans, unit areas and current availability before booking"
+    ],
+    description: "DREAMSCAPE is listed as an affordable housing project under Haryana RERA project reference 4396. The dedicated project page links to the official project record, uploaded payment plan and apartment / tower documents. Exact promoter, site address, unit areas, price and availability should be confirmed from the current official record and promoter documents.",
+    image: "",
+    contactPhone: "+919818811971",
+    contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20the%20verified%20DREAMSCAPE%20affordable%20housing%20project%20details."
+  },
+  {
     id: "mansha-senior-living-119",
     name: "Mansha Senior Living / Group Housing",
     developer: "Mansha Housing LLP / Mansha Buildwell",
