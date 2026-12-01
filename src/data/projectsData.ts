@@ -46,6 +46,24 @@ export interface PropertyProject {
 
 export const ALL_PROJECTS: PropertyProject[] = [
   {
+    id: "emerald-sector-109a",
+    name: "Emerald Sector 109A Plots",
+    developer: "Emerald Group",
+    sector: "Sector 109A",
+    location: "Sector 109A, Faridabad, Haryana",
+    category: "Plots",
+    price: "₹1.10 Lakh per sq. yd. (indicative; EDC/IDC stated included)",
+    status: "Upcoming",
+    configurations: ["Residential plots · illustrative 225 sq. yd. calculation basis"],
+    keyHighlights: ["Upcoming plotted development near IMT Faridabad", "Indicative rate ₹1.10 lakh per sq. yd.; verify final written cost sheet", "Not yet RERA registered; do not make payments before valid registration"],
+    description: "Preliminary information about the upcoming Emerald plotted development in Sector 109A, Faridabad. Indicative details only; the project is not yet RERA registered.",
+    image: "/assets/aistudio/Emerald-2BHK-Sector97_35e8ecca.png",
+    projectUrl: "/emerald-sector-109a-faridabad-plots.html",
+    contactPhone: "+919818811971",
+    contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20verified%20details%20for%20Emerald%20Sector%20109A%20plots."
+  },
+
+  {
     id: "emerald-highrise-97",
     name: "Emerald Highrise Residences",
     developer: "Emerald Group / Emarald Infraland LLP",
