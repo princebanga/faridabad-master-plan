@@ -15,6 +15,115 @@ interface HomePageProps {
   onSelectProject: (project: PropertyProject) => void;
 }
 
+type AutoProjectRowProps = {
+  title: string;
+  eyebrow: string;
+  description: string;
+  category: string;
+  projects: PropertyProject[];
+  onSelectProject: (project: PropertyProject) => void;
+  onViewAll: () => void;
+};
+
+const AutoProjectRow: React.FC<AutoProjectRowProps> = ({ title, eyebrow, description, category, projects, onSelectProject, onViewAll }) => {
+  const [page, setPage] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const pageCount = Math.ceil(projects.length / 2);
+  useEffect(() => {
+    if (pageCount < 2 || paused) return;
+    const timer = window.setInterval(() => setPage(current => (current + 1) % pageCount), 5200);
+    return () => window.clearInterval(timer);
+  }, [pageCount, paused]);
+  const visible = projects.slice(page * 2, page * 2 + 2);
+  if (!projects.length) return null;
+  return (
+    <section aria-label={title} className="relative">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <div className="text-[10px] font-bold tracking-[.2em] text-teal-700">{eyebrow}</div>
+          <h3 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950">{title}</h3>
+          <p className="mt-1 text-sm text-neutral-500">{description}</p>
+        </div>
+        <button onClick={onViewAll} className="inline-flex items-center gap-2 text-xs font-bold text-teal-800 hover:text-teal-600">Explore collection <ArrowRight className="w-4 h-4" /></button>
+      </div>
+      <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setPaused(false); }} className="grid grid-cols-1 md:grid-cols-2 gap-5 min-h-[310px]">
+        <AnimatePresence mode="wait">
+          <motion.div key={`${category}-${page}`} initial={{ opacity: 0, y: 12, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: .99 }} transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }} className="contents">
+            {visible.map(project => (
+              <button key={project.id} type="button" onClick={() => onSelectProject(project)} className="group text-left overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <div className="relative aspect-[16/9] overflow-hidden bg-neutral-100">
+                  <img src={project.image?.toLowerCase().endsWith('.pdf') ? '/assets/aistudio/anantya-true-habitat-sector-110a-faridabad-site_0be08361.jpg' : project.image} alt={`${project.name}, ${project.sector}, Faridabad`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/75 via-transparent to-transparent" />
+                  <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-neutral-950/45 px-3 py-1 text-[10px] font-semibold tracking-wide text-white backdrop-blur-md">{project.status}</span>
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <div className="text-[11px] text-white/80">{project.sector} · {project.developer}</div>
+                    <div className="mt-1 text-xl sm:text-2xl font-bold tracking-tight">{project.name}</div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-3 p-4">
+                  <div className="min-w-0"><div className="text-sm font-bold text-neutral-900">{project.price}</div><p className="mt-1 text-xs text-neutral-500 line-clamp-1">{project.configurations?.[0] || project.description}</p></div>
+                  <span className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-teal-800">View details <ArrowRight className="h-3.5 w-3.5" /></span>
+                </div>
+              </button>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      {pageCount > 1 && <div className="mt-4 flex items-center justify-center gap-2" aria-label={`${title} slides`}>
+        {Array.from({ length: pageCount }).map((_, index) => <button key={index} type="button" onClick={() => setPage(index)} aria-label={`Show ${title} group ${index + 1}`} aria-current={page === index ? 'true' : undefined} className={`h-1.5 rounded-full transition-all duration-300 ${page === index ? 'w-8 bg-teal-700' : 'w-1.5 bg-neutral-300 hover:bg-neutral-500'}`} />)}
+      </div>}
+    </section>
+  );
+};
+
+const researchItems = [
+  { title: 'Faridabad Master Plan 2031', label: 'MASTER PLAN & URBAN DEVELOPMENT', description: 'Understand land use, sector planning, road networks and the city’s planned growth.', page: 'master-plan', image: '/assets/aistudio/faridabad-master-plan-2031.jpg' },
+  { title: 'Haryana RERA Project Watch', label: 'RERA & PROJECT DUE DILIGENCE', description: 'Explore project registration information and public records before making a property decision.', page: 'resources', image: '/assets/aistudio/rera-project-watch.jpg' },
+  { title: 'Property Buyer Guides', label: 'RESEARCH & BUYER EDUCATION', description: 'Learn about plot checks, approvals, ownership documents and important buyer safeguards.', page: 'guides', image: '/assets/aistudio/property-buyer-guide.jpg' },
+  { title: 'Plots in Faridabad', label: 'LOCATION & MARKET RESEARCH', description: 'Compare plotted developments and understand the locations shaping Greater Faridabad.', page: 'properties', image: '/assets/aistudio/greater-faridabad-plots.jpg' }
+];
+
+const EducationResearchShowcase: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setActive(current => (current + 1) % researchItems.length), 6000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const item = researchItems[active];
+  return (
+    <section className="bg-neutral-950 text-white py-16 sm:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div><div className="text-[10px] font-bold tracking-[.24em] text-teal-300">KNOWLEDGE · INSIGHT · INTELLIGENCE</div><h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Education & Research</h2><p className="mt-2 max-w-2xl text-sm text-neutral-400">Useful research and practical guides for more informed property decisions in Faridabad.</p></div>
+          <div className="text-xs text-neutral-500">A new insight every few seconds</div>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] items-center gap-8 lg:gap-14 min-h-[300px]">
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-neutral-900 to-teal-950/60 aspect-[16/9]">
+            <AnimatePresence mode="wait">
+              <motion.div key={item.title} initial={{ opacity: 0, scale: 1.035 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .9, ease: 'easeInOut' }} className="absolute inset-0">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(45,212,191,.25),transparent_40%),linear-gradient(135deg,#111827,#0f3b39)]" />
+                <div className="absolute -right-10 -bottom-20 h-72 w-72 rounded-full border border-teal-200/20" />
+                <div className="absolute right-10 bottom-8 h-48 w-48 rounded-full border border-teal-200/20" />
+                <div className="absolute inset-0 flex items-end p-6 sm:p-9"><div className="max-w-md"><div className="text-[10px] font-bold tracking-[.2em] text-teal-200">{item.label}</div><div className="mt-3 text-3xl sm:text-4xl font-extrabold leading-tight">{item.title}</div></div></div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          <div>
+            <AnimatePresence mode="wait">
+              <motion.div key={item.title + '-copy'} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .55 }} className="min-h-[150px]">
+                <div className="text-xs font-semibold text-teal-300">{String(active + 1).padStart(2, '0')} / {String(researchItems.length).padStart(2, '0')}</div>
+                <p className="mt-4 text-lg sm:text-xl leading-relaxed text-neutral-200">{item.description}</p>
+                <button onClick={() => onNavigate(item.page)} className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-bold text-neutral-950 hover:bg-teal-200 transition-colors">Explore this topic <ArrowRight className="h-4 w-4" /></button>
+              </motion.div>
+            </AnimatePresence>
+            <div className="mt-8 flex gap-2">{researchItems.map((entry, index) => <button key={entry.title} type="button" onClick={() => setActive(index)} aria-label={`Show ${entry.title}`} className={`h-1.5 rounded-full transition-all ${active === index ? 'w-9 bg-teal-300' : 'w-2 bg-neutral-600'}`} />)}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -423,111 +532,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
         </a>
       </section>
 
-      {/* 4. FEATURED PROJECTS SPOTLIGHT */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="text-xs uppercase font-bold tracking-widest text-teal-600">Curated Shortlist</div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight mt-1">
-              Featured Properties & Real Estate Opportunities
-            </h2>
-            <p className="text-neutral-500 text-sm mt-1">
-              Verified developments across Greater Faridabad with active documentation and real pricing metrics.
-            </p>
-          </div>
-          <button
-            onClick={() => onNavigate('properties')}
-            className="text-xs font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 self-start sm:self-auto"
-          >
-            <span>View All {ALL_PROJECTS.length} Projects</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+      {/* 4. PREMIUM AUTO-ROTATING PROPERTY COLLECTIONS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div className="max-w-3xl">
+          <div className="text-xs uppercase font-bold tracking-[.22em] text-teal-700">Curated property collection</div>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950">Find the right property in Faridabad</h2>
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-neutral-600">Explore plotted developments, premium societies, affordable homes and low-rise communities. Each collection updates automatically while staying in its own category.</p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {ALL_PROJECTS.filter((project) => ['emerald-highrise-97', 'bptp-skynest-80', 'dameera-city-121', 'aanandam-residency-89', 'emerald-gulmohar-maple-97', 'townfit-70', 'emerald-sector-87'].includes(project.id)).map((project) => (
-            <motion.div
-              key={project.id}
-              whileHover={{ y: -5 }}
-              onClick={() => onSelectProject(project)}
-              className="bg-white rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-xl transition-all cursor-pointer flex flex-col group"
-            >
-              <div className="relative aspect-[16/10] bg-neutral-100 overflow-hidden">
-                {project.id === 'townfit-70' && project.layoutPdf ? (
-                  <iframe
-                    src={`${project.layoutPdf}#page=1&view=FitH`}
-                    title={`${project.name} master layout preview`}
-                    className="w-full h-full border-0 pointer-events-none"
-                    loading="lazy"
-                  />
-                ) : (
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/aistudio/anantya-true-habitat-sector-110a-faridabad-site_0be08361.jpg';
-                    }}
-                  />
-                )}
-                <div className="absolute top-3 left-3 bg-neutral-900/80 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-md">
-                  {project.category}
-                </div>
-                <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-neutral-900 text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm">
-                  {project.status}
-                </div>
-              </div>
-
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs text-neutral-500">
-                    <MapPin className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                    <span>{project.sector}</span>
-                    <span>·</span>
-                    <span>{project.developer}</span>
-                  </div>
-                  <h3 className="font-bold text-base text-neutral-900 group-hover:text-teal-700 transition-colors">
-                    {project.name}
-                  </h3>
-                  <div className="text-sm font-extrabold text-teal-700">
-                    {project.price}
-                  </div>
-                  <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-neutral-100 flex items-center justify-between text-xs">
-                  <span className="text-neutral-500">
-                    {project.configurations[0]}
-                  </span>
-                  <span className="font-semibold text-teal-600 flex items-center gap-1">
-                    Details <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-          <a href="/4-bhk-flats-in-faridabad.html#projects" className="bg-gradient-to-br from-[#10243a] to-[#254b68] rounded-2xl border border-sky-900 overflow-hidden hover:shadow-xl transition-all flex flex-col group text-white">
-            <div className="aspect-[16/10] bg-gradient-to-br from-[#163b58] to-[#071525] flex items-center justify-center p-8">
-              <div className="text-center"><div className="text-xs font-bold uppercase tracking-[.18em] text-sky-200">Premium 4 BHK · Sector 88</div><div className="text-3xl font-extrabold mt-3">EMERALD<br/>HEIGHTS</div><div className="text-sm text-sky-100 mt-2">₹1.70 Cr – ₹2.15 Cr*</div></div>
-            </div>
-            <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-              <div><h3 className="font-bold text-base">Emerald Heights · Sector 88</h3><p className="text-xs text-sky-100 mt-2">4 BHK apartments · 2,190 / 2,360 / 2,385 sq.ft. super area. Price and unit availability to be reconfirmed.</p></div>
-              <span className="text-xs font-bold text-teal-200">Explore 4 BHK details →</span>
-            </div>
-          </a>
-          <a href="/dreamscape-affordable-project.html" className="bg-gradient-to-br from-[#142b2a] to-[#0b171c] rounded-2xl border border-teal-900 overflow-hidden hover:shadow-xl transition-all flex flex-col group text-white">
-            <div className="aspect-[16/10] bg-gradient-to-br from-[#15534b] to-[#081b20] flex items-center justify-center p-8">
-              <div className="text-center"><div className="text-xs font-bold uppercase tracking-[.18em] text-teal-200">Affordable Housing · Sector 112</div><div className="text-3xl font-extrabold mt-3">DREAMSCAPE</div><div className="text-sm text-teal-100 mt-2">HRERA reference 4396</div></div>
-            </div>
-            <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-              <div><h3 className="font-bold text-base">DREAMSCAPE · Sector 112</h3><p className="text-xs text-teal-100 mt-2">Affordable 2 BHK and 3 BHK project information with official HRERA documents and site layout.</p></div>
-              <span className="text-xs font-bold text-teal-200">View project page →</span>
-            </div>
-          </a>
-        </div>
+        <AutoProjectRow title="Residential Plots" eyebrow="LAND & INVESTMENT" description="Explore plotted developments across Greater Faridabad and the IMT corridor." category="Plots" projects={ALL_PROJECTS.filter(p => p.category === 'Plots')} onSelectProject={onSelectProject} onViewAll={() => onNavigate('properties')} />
+        <AutoProjectRow title="High-Rise & Premium Societies" eyebrow="ELEVATED LIVING" description="Discover established and upcoming apartment communities, from spacious family homes to premium residences." category="High-Rise" projects={ALL_PROJECTS.filter(p => p.category === 'High-Rise')} onSelectProject={onSelectProject} onViewAll={() => onNavigate('properties')} />
+        <AutoProjectRow title="Affordable Housing" eyebrow="SMART HOME OWNERSHIP" description="Explore policy-led affordable housing projects and verified project information." category="Affordable" projects={ALL_PROJECTS.filter(p => p.category === 'Affordable')} onSelectProject={onSelectProject} onViewAll={() => onNavigate('affordable-housing')} />
+        <AutoProjectRow title="Low-Rise & Builder Floors" eyebrow="LOW-DENSITY LIVING" description="Independent-floor communities and low-rise residential options." category="Low-Rise" projects={ALL_PROJECTS.filter(p => p.category === 'Low-Rise')} onSelectProject={onSelectProject} onViewAll={() => onNavigate('properties')} />
       </section>
+
+      {/* 5. EDUCATION & RESEARCH — editorial auto-fade feature */}
+      <EducationResearchShowcase onNavigate={onNavigate} />
 
       {/* 5. MASTER PLAN & INFRASTRUCTURE ACCORDION BANNER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
