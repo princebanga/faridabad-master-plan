@@ -4,7 +4,7 @@ export interface PropertyProject {
   developer: string;
   sector: string;
   location: string;
-  category: 'High-Rise' | 'Plots' | 'Low-Rise' | 'Affordable' | 'Commercial';
+  category: 'High-Rise' | 'Plots' | 'Low-Rise' | 'Affordable' | 'Commercial' | 'Industrial';
   price: string;
   baseRate?: string;
   status: 'Ongoing' | 'Approved & OC Received' | 'OC Approval Expected Soon' | 'LOI Received' | 'RERA Approved' | 'Upcoming' | 'Extension Applied';
@@ -63,6 +63,30 @@ export const ALL_PROJECTS: PropertyProject[] = [
     contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20verified%20details%20for%20Emerald%20Sector%20109A%20plots."
   },
 
+  {
+    id: "emerald-gardenia-sector-97",
+    name: "Emerald Gardenia Residential Plots",
+    developer: "Emerald Home Developers Pvt. Ltd.",
+    sector: "Sector 97",
+    location: "Village Kheri Kalan & Nacholi, Sector 97, Faridabad, Haryana",
+    category: "Plots",
+    price: "₹1,36,000 per sq. yd. (indicative; confirm complete cost sheet)",
+    status: "Upcoming",
+    reraNumber: "Haryana RERA project reference 4405; verify live registration status",
+    landArea: "14.80 acres · 185 residential plots shown in the supplied layout",
+    configurations: ["Approx. 225 sq. yd. plots; final area as per selected plot and sanctioned documents"],
+    keyHighlights: [
+      "Licence No. 199 of 2026 dated 16 October 2026; licence reference LC-5538 as shown on the supplied layout",
+      "Indicative rate ₹1,36,000 per sq. yd.",
+      "Payment plan as shared: ₹21 lakh now (included in 40%), balance to complete 40% on RERA approval, remaining 60% on offer of possession",
+      "RERA status must be checked independently; licence/layout approval is not the same as RERA registration"
+    ],
+    description: "Emerald Gardenia is a plotted development in Sector 97, Faridabad. The supplied layout shows 14.80 acres and 185 residential plots. Pricing and payment milestones are indicative and must be confirmed in the promoter's written cost sheet. Verify the current RERA registration status before booking.",
+    image: "/assets/aistudio/Emerald-2BHK-Sector97_35e8ecca.png",
+    projectUrl: "/emerald-sector-97-faridabad-plots.html",
+    contactPhone: "+919818811971",
+    contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20the%20latest%20verified%20details%20for%20Emerald%20Gardenia%20Sector%2097."
+  },
   {
     id: "emerald-highrise-97",
     name: "Emerald Highrise Residences",
@@ -322,7 +346,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
     category: "Plots",
     price: "Plots: ₹1.30 Lakh/sq.yd. | Maple Floors: ₹70 Lakh onwards",
     baseRate: "₹1.30 Lakh/sq.yd.",
-    status: "RERA Approved",
+    status: "Ongoing",
     reraNumber: "Plots: HRERA-PKL-FBD-458-2023 | Floors: HRERA-PKL-FBD-755-2025",
     landArea: "~8.25 to 8.5 Acres (Low-Density DDJAY Layout)",
     configurations: [
@@ -340,6 +364,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
     image: "/assets/aistudio/Emerald-2BHK-Sector97_35e8ecca.png",
     virtualTour360: "https://teliportme.com/view/2592898",
     videoUrl: "https://www.youtube.com/embed/GIu0T7baRpI",
+    projectUrl: "/gulmohar-maple.html",
     contactPhone: "+919818811971",
     contactWa: "https://wa.me/919818811971?text=Hi%2C%20I%20am%20interested%20in%20Emerald%20Gulmohar%20Plots%20and%20Maple%20Floors%20Sector%2097.",
     coordinates: { x: 1039.5, y: 412.6 }
@@ -579,9 +604,60 @@ export const ALL_PROJECTS: PropertyProject[] = [
     ],
     description: "107th Avenue is an officially registered plotted development in Sector 107, Badrola, Faridabad, offering freehold plot ownership with verified RERA compliance.",
     image: "/assets/aistudio/dameera-map-with-plot-numbers_d6d6dc14.jpeg",
+    projectUrl: "/107th-avenue-sector-107-faridabad-plots.html",
     contactPhone: "+919818811971",
     contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20107th%20Avenue%20Sector%20107%20plots%20information.",
     coordinates: { x: 1050.0, y: 440.0 }
+  },
+  {
+    id: "bhumika-mayfair-sector-114",
+    name: "Bhumika – The Mayfair",
+    developer: "Gyantech Services India Private Limited (HRERA promoter of record)",
+    sector: "Sector 114",
+    location: "Village Dayalpur & Junhera, Sector 114, Faridabad, Haryana",
+    category: "Plots",
+    price: "Approx. ₹80,000 per sq. yd. + EDC/IDC (indicative)",
+    status: "RERA Approved",
+    reraNumber: "HRERA-PKL-FBD-1008-2026 · Project ID RERA-PKL-2175-2026",
+    landArea: "20.09375 acres",
+    configurations: ["Residential plotted colony"],
+    keyHighlights: [
+      "HRERA record shows approved and certificate uploaded; approval date 28 October 2026",
+      "Indicative rate around ₹80,000 per sq. yd.; EDC/IDC additional",
+      "Official HRERA project record, certificate and order linked on the dedicated page",
+      "Confirm current cost sheet, plot area and availability in writing"
+    ],
+    description: "Bhumika – The Mayfair is a residential plotted colony in Sector 114, Faridabad. The HRERA promoter of record is Gyantech Services India Private Limited. Price is indicative and EDC/IDC are additional; verify the official record and latest cost sheet.",
+    image: "/assets/aistudio/dameera-map-with-plot-numbers_d6d6dc14.jpeg",
+    projectUrl: "/bhumika-the-mayfair-sector-114-faridabad-plots.html",
+    reraUrl: "https://haryanarera.gov.in/view_project/searchprojectDetail/4340",
+    contactPhone: "+919818811971",
+    contactWa: "https://wa.me/919818811971?text=Hello%2C%20please%20share%20the%20latest%20verified%20details%20for%20Bhumika%20The%20Mayfair%20Sector%20114."
+  },
+  {
+    id: "advitya-puram-industrial-sohna",
+    name: "Advitya Puram Industrial Plots",
+    developer: "Advitya Residency LLP",
+    sector: "Village Silani, Sohna",
+    location: "Village Silani, Tehsil Sohna, Gurugram, Haryana",
+    category: "Industrial",
+    price: "Not published in the official record reviewed; request promoter's written cost sheet",
+    status: "LOI Received",
+    reraNumber: "HRERA Project ID RERA-GRG-2357-2026; certificate issuance conditional—verify current record",
+    landArea: "82.05 acres",
+    configurations: ["Industrial plotted colony; plot sizes and prices not confirmed in reviewed record"],
+    keyHighlights: [
+      "DTCP Licence No. 166 of 2026 dated 18 August 2026",
+      "HRERA detail record describes status as approved and ready for certificate issuing process, subject to corrections and pending documents",
+      "Industrial use—not a residential plotted colony",
+      "Verify issued RERA certificate, permitted industrial use, approved layout, services and all charges before purchase"
+    ],
+    description: "Advitya Puram is an 82.05-acre industrial plotted colony at Village Silani, Sohna, Gurugram. Its HRERA proceeding records conditional approval subject to correction of deficiencies and certificate issuance. Do not describe it as fully RERA registered until the current official record confirms certificate issuance.",
+    image: "/assets/aistudio/soha-vs-advitya_6dbfc5ba.jpg",
+    projectUrl: "/advitya-puram-industrial-plots-sohna.html",
+    reraUrl: "https://haryanarera.gov.in/view_project/searchprojectDetail/4382",
+    contactPhone: "+919818811971",
+    contactWa: "https://wa.me/919818811971?text=Please%20share%20the%20latest%20official%20status%20and%20documents%20for%20Advitya%20Puram%20industrial%20plots."
   },
   {
     id: "double-height-commercial-97",
