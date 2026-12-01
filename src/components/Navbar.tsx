@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, MessageCircle, Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, ArrowUpRight, ChevronDown, Building2, Home, BadgeIndianRupee, Layers3, MapPinned, BookOpen } from 'lucide-react';
 
 interface NavbarProps {
   activePage: string;
@@ -24,13 +24,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, setActivePage }) => 
   const linkClass = (id: string) =>
     `whitespace-nowrap transition-colors relative py-2 text-sm ${activePage === id ? 'text-white font-semibold' : 'text-neutral-400 hover:text-neutral-100'}`;
 
-  const Dropdown = ({ label, active, children }: { label: string; active?: boolean; children: React.ReactNode }) => (
-    <div className="relative group">
-      <button type="button" className={`inline-flex items-center gap-1 py-2 text-sm whitespace-nowrap transition-colors ${active ? 'text-white font-semibold' : 'text-neutral-400 hover:text-white'}`} aria-haspopup="true">
-        {label}<ChevronDown className="w-3.5 h-3.5 transition-transform group-hover:rotate-180" />
+  const Dropdown = ({ label, active, children, panelClassName = '' }: { label: string; active?: boolean; children: React.ReactNode; panelClassName?: string }) => (
+    <div className="relative group [perspective:1200px]">
+      <button type="button" className={`inline-flex items-center gap-1.5 py-3 text-sm whitespace-nowrap transition-colors duration-200 ${active ? 'text-white font-semibold' : 'text-neutral-400 hover:text-white'}`} aria-haspopup="true">
+        {label}<ChevronDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180" />
+        <span className={`absolute inset-x-0 -bottom-px h-0.5 origin-left rounded-full bg-teal-400 transition-transform duration-300 ${active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
       </button>
-      <div className="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 absolute left-0 top-full z-[60] min-w-56 rounded-xl border border-neutral-700 bg-neutral-900 p-2 shadow-2xl transition-all duration-150">
-        {children}
+      <div className={`invisible pointer-events-none opacity-0 translate-y-5 rotate-x-[-7deg] scale-[0.97] group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0 group-hover:rotate-x-0 group-hover:scale-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:rotate-x-0 group-focus-within:scale-100 absolute left-1/2 top-full z-[60] w-max max-w-[min(92vw,760px)] -translate-x-1/2 rounded-2xl border border-white/10 bg-slate-950/95 p-3 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)] ring-1 ring-teal-300/10 backdrop-blur-2xl transition-all duration-300 ease-out ${panelClassName}`}>
+        <div className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(ellipse_at_top_left,rgba(45,212,191,0.13),transparent_48%),linear-gradient(135deg,rgba(255,255,255,0.045),transparent_55%)]" />
+        <div className="relative">{children}</div>
       </div>
     </div>
   );
@@ -84,17 +86,34 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, setActivePage }) => 
               <Dropdown label="Industrial" active={activePage === "properties"}>
                 <a href="/advitya-puram-industrial-plots-sohna.html" className="block rounded-lg px-3 py-2.5 text-sm text-amber-300 hover:bg-neutral-800">Advitya Puram · Industrial Plots · Sohna</a>
               </Dropdown>
-              <Dropdown label="Group Housing" active={activePage === 'properties' || activePage === 'affordable-housing'}>
-                <a href="/flats-in-faridabad.html" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-teal-300 hover:bg-neutral-800">Flats in Faridabad · All Configurations</a>
-                <a href="/3-bhk-flats-in-faridabad.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">3 BHK Flats in Faridabad</a>
-                <a href="/4-bhk-flats-in-faridabad.html#projects" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Emerald Heights · Sector 88 · 4 BHK</a>
-                <DropLink label="Affordable Flats" page="affordable-housing" />
-                <DropLink label="Affordable Projects" page="affordable-housing" hash="projects" />
-                <div className="my-1 border-t border-neutral-700" />
-                <DropLink label="Explore Group Housing Projects" page="properties" />
-                <a href="/tarang-atlantis-sector-31-faridabad.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Tarang Atlantis · Sector 31 · 3 & 4 BHK + Resale</a>
-                <a href="/emerald-sector-87-faridabad.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Emerald Low-Rise · Sector 87 · MDPS Side</a>
-                <a href="/upcoming-emerald-high-rise-2bhk-3bhk.html" className="block rounded-lg px-3 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-teal-300">Emerald Highrise · Sector 97</a>
+              <Dropdown label="Group Housing" active={activePage === 'properties' || activePage === 'affordable-housing'} panelClassName="w-[min(92vw,760px)]">
+                <div className="grid grid-cols-2 gap-3 p-2">
+                  <a href="/flats-in-faridabad.html" className="group/card relative overflow-hidden rounded-xl border border-teal-300/20 bg-gradient-to-br from-teal-400/15 via-slate-900 to-slate-900 p-4 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:rotate-[-0.5deg] hover:border-teal-300/50 hover:shadow-[0_18px_38px_-18px_rgba(45,212,191,0.5)]">
+                    <div className="mb-5 flex items-center justify-between"><span className="rounded-lg bg-teal-300/15 p-2 text-teal-300"><Building2 className="h-5 w-5" /></span><ArrowUpRight className="h-4 w-4 text-teal-300 transition-transform group-hover/card:translate-x-1 group-hover/card:-translate-y-1" /></div>
+                    <div className="text-sm font-semibold text-white">Flats in Faridabad</div><div className="mt-1 text-xs text-slate-400">All configurations · Ready & under construction</div>
+                  </a>
+                  <a href="/3-bhk-flats-in-faridabad.html" className="group/card relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-sky-400/10 via-slate-900 to-slate-900 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:shadow-[0_18px_38px_-18px_rgba(56,189,248,0.35)]">
+                    <div className="mb-5 flex items-center justify-between"><span className="rounded-lg bg-sky-300/15 p-2 text-sky-300"><Home className="h-5 w-5" /></span><ArrowUpRight className="h-4 w-4 text-sky-300 transition-transform group-hover/card:translate-x-1 group-hover/card:-translate-y-1" /></div>
+                    <div className="text-sm font-semibold text-white">3 BHK Flats</div><div className="mt-1 text-xs text-slate-400">Compare budgets and locations</div>
+                  </a>
+                  <a href="/4-bhk-flats-in-faridabad.html#projects" className="group/card relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-indigo-400/10 via-slate-900 to-slate-900 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300/40 hover:shadow-[0_18px_38px_-18px_rgba(129,140,248,0.35)]">
+                    <div className="mb-5 flex items-center justify-between"><span className="rounded-lg bg-indigo-300/15 p-2 text-indigo-300"><Layers3 className="h-5 w-5" /></span><ArrowUpRight className="h-4 w-4 text-indigo-300 transition-transform group-hover/card:translate-x-1 group-hover/card:-translate-y-1" /></div>
+                    <div className="text-sm font-semibold text-white">4 BHK Flats</div><div className="mt-1 text-xs text-slate-400">Premium homes · Emerald Heights</div>
+                  </a>
+                  <button type="button" onClick={() => navigate('affordable-housing')} className="group/card relative overflow-hidden rounded-xl border border-amber-300/20 bg-gradient-to-br from-amber-400/15 via-slate-900 to-slate-900 p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/50 hover:shadow-[0_18px_38px_-18px_rgba(251,191,36,0.3)]">
+                    <div className="mb-5 flex items-center justify-between"><span className="rounded-lg bg-amber-300/15 p-2 text-amber-300"><BadgeIndianRupee className="h-5 w-5" /></span><ArrowUpRight className="h-4 w-4 text-amber-300 transition-transform group-hover/card:translate-x-1 group-hover/card:-translate-y-1" /></div>
+                    <div className="text-sm font-semibold text-white">Affordable Flats</div><div className="mt-1 text-xs text-slate-400">Policy-led housing · Projects & buyer tools</div>
+                  </button>
+                </div>
+                <div className="mx-2 mb-2 rounded-xl border border-white/10 bg-white/[0.035] p-3">
+                  <div className="mb-2 flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-300">Featured group housing</span><a href="/runningprojects.html" className="text-xs text-slate-400 transition-colors hover:text-teal-300">All projects ↗</a></div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <a href="/tarang-atlantis-sector-31-faridabad.html" className="rounded-lg border border-white/5 bg-slate-900/70 px-3 py-2.5 text-xs text-slate-200 transition-all hover:-translate-y-0.5 hover:border-teal-300/30 hover:text-teal-300">Tarang Atlantis<span className="mt-1 block text-[10px] text-slate-500">Sector 31 · 3 & 4 BHK</span></a>
+                    <a href="/emerald-sector-87-faridabad.html" className="rounded-lg border border-white/5 bg-slate-900/70 px-3 py-2.5 text-xs text-slate-200 transition-all hover:-translate-y-0.5 hover:border-teal-300/30 hover:text-teal-300">Emerald Low-Rise<span className="mt-1 block text-[10px] text-slate-500">Sector 87</span></a>
+                    <a href="/upcoming-emerald-high-rise-2bhk-3bhk.html" className="rounded-lg border border-white/5 bg-slate-900/70 px-3 py-2.5 text-xs text-slate-200 transition-all hover:-translate-y-0.5 hover:border-teal-300/30 hover:text-teal-300">Emerald Highrise<span className="mt-1 block text-[10px] text-slate-500">Sector 97</span></a>
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => navigate('affordable-housing', 'projects')} className="rounded-full border border-amber-300/20 px-3 py-1.5 text-[11px] text-amber-200 transition-colors hover:bg-amber-300/10">Affordable Projects</button><button onClick={() => navigate('properties')} className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-slate-300 transition-colors hover:bg-white/10">Explore all group housing</button></div>
+                </div>
               </Dropdown>
               <Dropdown label="Education & Research" active={["resources", "guides"].includes(activePage)}>
                 <div className="max-h-[72vh] overflow-y-auto">
