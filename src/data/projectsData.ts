@@ -7,7 +7,7 @@ export interface PropertyProject {
   category: 'High-Rise' | 'Plots' | 'Low-Rise' | 'Affordable' | 'Commercial';
   price: string;
   baseRate?: string;
-  status: 'Ongoing' | 'Approved & OC Received' | 'OC Approval Expected Soon' | 'LOI Received' | 'RERA Approved' | 'Upcoming';
+  status: 'Ongoing' | 'Approved & OC Received' | 'OC Approval Expected Soon' | 'LOI Received' | 'RERA Approved' | 'Upcoming' | 'Extension Applied';
   reraNumber?: string;
   reraId?: string;
   reraUrl?: string;
@@ -22,6 +22,7 @@ export interface PropertyProject {
   layoutPdf?: string;
   virtualTour360?: string;
   videoUrl?: string;
+  projectUrl?: string;
   paymentPlan?: {
     type: string;
     details: string;
@@ -458,6 +459,34 @@ export const ALL_PROJECTS: PropertyProject[] = [
     image: "",
     contactPhone: "+919818811971",
     contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20the%20verified%20DREAMSCAPE%20affordable%20housing%20project%20details."
+  },
+  {
+    id: "emerald-heights-88",
+    name: "Emerald Heights",
+    developer: "Emerald Homedevelopers",
+    sector: "Sector 88",
+    location: "Sector 88, Faridabad, Haryana",
+    category: "High-Rise",
+    price: "₹1.70 Cr – ₹2.15 Cr* (indicative 4 BHK range)",
+    status: "Extension Applied",
+    reraNumber: "HRERA project reference 556 · Extension Applied status noted in the 4 BHK guide; verify latest order",
+    configurations: [
+      "4 BHK · 2,190 sq.ft. super area",
+      "4 BHK · 2,360 sq.ft. super area",
+      "4 BHK · 2,385 sq.ft. super area"
+    ],
+    keyHighlights: [
+      "Established residential project by Emerald Homedevelopers",
+      "Three 4 BHK super-area configurations are listed in the Faridabad 4 BHK guide",
+      "Indicative budget range ₹1.70 Cr – ₹2.15 Cr as currently targeted on the website",
+      "Confirm exact unit, fresh or resale status, final itemised cost and current availability",
+      "Check the latest Haryana RERA extension order and project documents before booking"
+    ],
+    description: "Emerald Heights in Sector 88 is featured for premium 4 BHK apartment enquiries. The published configurations are 2,190, 2,360 and 2,385 sq.ft. super area. Pricing is indicative; verify the exact unit, availability, current RERA status and written cost sheet.",
+    image: "/assets/aistudio/Emerald-3BHK-Sector97_2a8b9977.png",
+    projectUrl: "https://uniproprealtors.com/property/emerald-heights",
+    contactPhone: "+919818811971",
+    contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20current%204%20BHK%20availability%20and%20cost%20for%20Emerald%20Heights%20Sector%2088."
   },
   {
     id: "mansha-senior-living-119",
