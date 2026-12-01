@@ -143,11 +143,11 @@ const globalMenuHTML = `
                         <div class="sub-dropdown">
                             <a href="javascript:void(0)">Ongoing Plot Projects <span class="sub-arrow">▸</span></a>
                             <div class="sub-dropdown-content">
-                                <a href="dameera.html">DaMeera City</a>
+                                <a href="dameera.html">DaMeera City · Sector 121</a>
                                 <a href="bhumika-the-mayfair-sector-114-faridabad-plots.html">Bhumika – The Mayfair · Sector 114</a>
-                                <a href="gulmohar-maple.html">GulMohar by Emerald</a>
+                                <a href="gulmohar-maple.html">Emerald Gulmohar · Sector 97</a>
                                 <a href="emerald-sector-97-faridabad-plots.html">EMERALD GARDENIA · Sector 97 Residential Plots</a>
-                                <a href="townfit-project.html">TownFit70</a>
+                                <a href="townfit-project.html">Townfit 70 · Sector 70</a>
                                 <a href="silicon-valley-project.html">Silicon Valley</a>
                                 <a href="107th-avenue-sector-107-faridabad-plots.html">107th Avenue – Sector 107</a>
                             </div>
@@ -173,9 +173,12 @@ const globalMenuHTML = `
                             <div class="sub-dropdown-content">
                                 <a href="3-bhk-flats-in-faridabad.html">3 BHK Flats in Faridabad – All Budgets</a>
                                 <a href="4-bhk-flats-in-faridabad.html">Premium 4 BHK Flats in Faridabad</a>
+                                <a href="4-bhk-flats-in-faridabad.html#projects">Emerald Heights · Sector 88 · 4 BHK</a>
                                 <a href="runningprojects.html">Ongoing Group Housing Projects</a>
                                 <a href="aanandam-residency-sector-89-faridabad.html">Aanandam Residency – Sector 89</a>
                                 <a href="tarang-atlantis-sector-31-faridabad.html">Tarang Atlantis – Sector 31 (3 &amp; 4 BHK + Resale)</a>
+                                <a href="emerald-sector-87-faridabad.html">Emerald Low-Rise · Sector 87 · MDPS Side</a>
+                                <a href="upcoming-emerald-high-rise-2bhk-3bhk.html">Emerald Highrise · Sector 97</a>
                             </div>
                         </div>
 
@@ -188,6 +191,7 @@ const globalMenuHTML = `
                                 <a href="compare.html">Advitya / Olive Homes Comparison</a>
                                 <a href="adore-legend-ii-sector-119-faridabad.html">Adore Legend-II – Sector 119 (3 BHK MQ)</a>
                                 <a href="adore-legend-v-sector-119-faridabad.html">Adore Legend V – Sector 119</a>
+                                <a href="dreamscape-affordable-project.html">DREAMSCAPE · Sector 112 · HRERA 4396</a>
                             </div>
                         </div>
 
