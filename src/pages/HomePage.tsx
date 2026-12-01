@@ -233,7 +233,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.06] text-balance"
           >
-            Faridabad, organized. <br />
+            Faridabad Property &amp; Master Plan. <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-emerald-200 to-amber-200">
               Clear, verified, and complete.
             </span>
