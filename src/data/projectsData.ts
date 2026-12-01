@@ -73,6 +73,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
     price: "₹1,36,000 per sq. yd. (indicative; confirm complete cost sheet)",
     status: "Upcoming",
     reraNumber: "Haryana RERA project reference 4405; verify live registration status",
+    reraUrl: "https://haryanarera.gov.in/view_project/searchprojectDetail/4405",
     landArea: "14.80 acres · 185 residential plots shown in the supplied layout",
     configurations: ["Approx. 225 sq. yd. plots; final area as per selected plot and sanctioned documents"],
     keyHighlights: [
