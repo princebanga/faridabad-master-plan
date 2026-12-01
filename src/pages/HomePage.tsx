@@ -510,7 +510,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
           ))}
           <a href="/4-bhk-flats-in-faridabad.html#projects" className="bg-gradient-to-br from-[#10243a] to-[#254b68] rounded-2xl border border-sky-900 overflow-hidden hover:shadow-xl transition-all flex flex-col group text-white">
             <div className="aspect-[16/10] bg-gradient-to-br from-[#163b58] to-[#071525] flex items-center justify-center p-8">
-              <div className="text-center"><div className="text-xs font-bold uppercase tracking-[.18em] text-sky-200">Premium 4 BHK · Sector 88</div><div className="text-3xl font-extrabold mt-3">EMERALD<br/>HEIGHTS</div><div className="text-sm text-sky-100 mt-2">₹1.72 Cr – ₹2.12 Cr*</div></div>
+              <div className="text-center"><div className="text-xs font-bold uppercase tracking-[.18em] text-sky-200">Premium 4 BHK · Sector 88</div><div className="text-3xl font-extrabold mt-3">EMERALD<br/>HEIGHTS</div><div className="text-sm text-sky-100 mt-2">₹1.70 Cr – ₹2.15 Cr*</div></div>
             </div>
             <div className="p-5 flex-1 flex flex-col justify-between gap-3">
               <div><h3 className="font-bold text-base">Emerald Heights · Sector 88</h3><p className="text-xs text-sky-100 mt-2">4 BHK apartments · 2,190 / 2,360 / 2,385 sq.ft. super area. Price and unit availability to be reconfirmed.</p></div>
