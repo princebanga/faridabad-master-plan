@@ -127,24 +127,6 @@ const EducationResearchShowcase: React.FC<{ onNavigate: (page: string) => void }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeBanner, setActiveBanner] = useState(0);
-  const [bannerPaused, setBannerPaused] = useState(false);
-
-  const featuredBanners = [
-    { title: 'DaMeera City · Sector 121', image: '/assets/banners/Dameera%20City%20Sec-121.png', projectId: 'dameera-city-121', alt: 'DaMeera City gated residential plotted colony, Sector 121 Faridabad' },
-    { title: 'Emerald Gardenia · Sector 97', image: '/assets/banners/Emerald%20Gardenia%20Sector%2097.png', projectId: 'emerald-gardenia-sector-97', alt: 'Emerald Gardenia residential plots, Sector 97 Faridabad' },
-    { title: 'BPTP Skynest · Sector 80', image: '/assets/banners/BPTP%20Skynest.png', projectId: 'bptp-skynest-80', alt: 'BPTP Skynest luxury residences, Faridabad' },
-    { title: 'Emerald Highrise · Sector 97', image: '/assets/banners/Emerald%20sec-97%20High%20rise.png', projectId: 'emerald-highrise-97', alt: 'Emerald Highrise apartments, Sector 97 Faridabad' },
-    { title: 'Mansha Senior Living · Sector 119', image: '/assets/banners/Mansha%20Senior%20living%20sec-119.png', projectId: 'mansha-senior-living-119', alt: 'Mansha Senior Living residences, Sector 119 Faridabad' }
-  ];
-
-  useEffect(() => {
-    if (bannerPaused || featuredBanners.length < 2) return;
-    const timer = window.setInterval(() => {
-      setActiveBanner(current => (current + 1) % featuredBanners.length);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [bannerPaused]);
 
   // Filter items matching search
   const searchResults = searchQuery.trim().length > 1
@@ -340,72 +322,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
         </div>
       </section>
 
-      {/* FEATURED PROJECT BANNER CAROUSEL */}
-      <section
-        aria-label="Featured Faridabad projects"
-        className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-10 relative z-20"
-        onMouseEnter={() => setBannerPaused(true)}
-        onMouseLeave={() => setBannerPaused(false)}
-        onFocusCapture={() => setBannerPaused(true)}
-        onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setBannerPaused(false); }}
-      >
-        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-neutral-100 shadow-xl ring-1 ring-neutral-200">
-          <div className="relative aspect-[16/9] sm:aspect-[16/7] lg:aspect-[16/6]">
-            {featuredBanners.map((banner, index) => {
-              const project = ALL_PROJECTS.find(item => item.id === banner.projectId);
-              return (
-                <button
-                  key={banner.projectId}
-                  type="button"
-                  onClick={() => project && onSelectProject(project)}
-                  aria-label={`View ${banner.title} project details`}
-                  aria-hidden={activeBanner !== index}
-                  tabIndex={activeBanner === index ? 0 : -1}
-                  className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${activeBanner === index ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
-                >
-                  <img
-                    src={banner.image}
-                    alt={banner.alt}
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => setActiveBanner(current => (current - 1 + featuredBanners.length) % featuredBanners.length)}
-              aria-label="Previous featured project"
-              className="absolute left-3 sm:left-5 top-1/2 z-20 -translate-y-1/2 grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-full bg-neutral-950/55 text-white backdrop-blur hover:bg-neutral-950/80 transition-colors"
-            >
-              <ChevronRight className="h-5 w-5 rotate-180" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveBanner(current => (current + 1) % featuredBanners.length)}
-              aria-label="Next featured project"
-              className="absolute right-3 sm:right-5 top-1/2 z-20 -translate-y-1/2 grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-full bg-neutral-950/55 text-white backdrop-blur hover:bg-neutral-950/80 transition-colors"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-            <div className="absolute bottom-3 sm:bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-neutral-950/45 px-3 py-2 backdrop-blur">
-              {featuredBanners.map((banner, index) => (
-                <button
-                  key={banner.projectId}
-                  type="button"
-                  onClick={() => setActiveBanner(index)}
-                  aria-label={`Show ${banner.title} banner`}
-                  aria-current={activeBanner === index ? 'true' : undefined}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${activeBanner === index ? 'w-7 bg-white' : 'w-1.5 bg-white/60 hover:bg-white'}`}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-            {/* 2. REAL 3D SPATIAL CITYSCAPE INTERACTIVE VIEWPORT */}
+      {/* 2. REAL 3D SPATIAL CITYSCAPE INTERACTIVE VIEWPORT */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-4 mb-6">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-600">
