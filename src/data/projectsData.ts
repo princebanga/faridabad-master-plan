@@ -7,7 +7,7 @@ export interface PropertyProject {
   category: 'High-Rise' | 'Plots' | 'Low-Rise' | 'Affordable' | 'Commercial' | 'Industrial';
   price: string;
   baseRate?: string;
-  status: 'Ongoing' | 'Approved & OC Received' | 'OC Approval Expected Soon' | 'LOI Received' | 'RERA Approved' | 'Upcoming' | 'Extension Applied';
+  status: 'Ongoing' | 'Approved & OC Received' | 'OC Approval Expected Soon' | 'LOI Received' | 'RERA Approved' | 'Upcoming' | 'Extension Applied' | 'Conditional Approval';
   reraNumber?: string;
   reraId?: string;
   reraUrl?: string;
@@ -642,8 +642,8 @@ export const ALL_PROJECTS: PropertyProject[] = [
     location: "Village Silani, Tehsil Sohna, Gurugram, Haryana",
     category: "Industrial",
     price: "Not published in the official record reviewed; request promoter's written cost sheet",
-    status: "LOI Received",
-    reraNumber: "HRERA Project ID RERA-GRG-2357-2026; certificate issuance conditional—verify current record",
+    status: "Conditional Approval",
+    reraNumber: "HRERA Project ID RERA-GRG-2357-2026; certificate not uploaded in the reviewed record",
     landArea: "82.05 acres",
     configurations: ["Industrial plotted colony; plot sizes and prices not confirmed in reviewed record"],
     keyHighlights: [
