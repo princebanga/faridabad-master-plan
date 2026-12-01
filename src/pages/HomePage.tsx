@@ -21,19 +21,20 @@ type AutoProjectRowProps = {
   description: string;
   category: string;
   projects: PropertyProject[];
+  intervalMs?: number;
   onSelectProject: (project: PropertyProject) => void;
   onViewAll: () => void;
 };
 
-const AutoProjectRow: React.FC<AutoProjectRowProps> = ({ title, eyebrow, description, category, projects, onSelectProject, onViewAll }) => {
+const AutoProjectRow: React.FC<AutoProjectRowProps> = ({ title, eyebrow, description, category, projects, intervalMs = 5200, onSelectProject, onViewAll }) => {
   const [page, setPage] = useState(0);
   const [paused, setPaused] = useState(false);
   const pageCount = Math.ceil(projects.length / 2);
   useEffect(() => {
     if (pageCount < 2 || paused) return;
-    const timer = window.setInterval(() => setPage(current => (current + 1) % pageCount), 5200);
+    const timer = window.setInterval(() => setPage(current => (current + 1) % pageCount), intervalMs);
     return () => window.clearInterval(timer);
-  }, [pageCount, paused]);
+  }, [pageCount, paused, intervalMs]);
   const visible = projects.slice(page * 2, page * 2 + 2);
   if (!projects.length) return null;
   return (
@@ -547,6 +548,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
 
       {/* 5. EDUCATION & RESEARCH — editorial auto-fade feature */}
       <EducationResearchShowcase onNavigate={onNavigate} />
+      <div className="max-w-7xl mx-auto -mt-16 px-4 sm:px-6 lg:px-8 flex flex-wrap gap-3"><a href="/plots-in-faridabad.html" className="text-xs font-semibold text-teal-700 hover:text-teal-900">Plots in Faridabad · Research Guide →</a><a href="/upcoming.html" className="text-xs font-semibold text-teal-700 hover:text-teal-900">Upcoming Projects · Research Watch →</a></div>
 
       {/* 5. MASTER PLAN & INFRASTRUCTURE ACCORDION BANNER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
