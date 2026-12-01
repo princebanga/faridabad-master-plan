@@ -105,14 +105,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, setActivePage }) => 
                 <DropLink label="Draw Results" page="affordable-housing" hash="draw-results" />
                 <DropLink label="FAQs" page="affordable-housing" hash="faqs" />
               </Dropdown>
-              <Dropdown label="Master Plan" active={['master-plan', 'maps'].includes(activePage)}>
-                <DropLink label="Master Plan 2031" page="master-plan" />
-                <DropLink label="Maps & Connectivity" page="maps" />
-                <DropLink label="Sector Explorer" page="maps" />
-              </Dropdown>
               <Dropdown label="Education & Research" active={["resources", "guides"].includes(activePage)}>
                 <div className="max-h-[72vh] overflow-y-auto">
-                  <div className="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-teal-400">Project & Plot Research</div>
+                  <div className="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-teal-400">Master Plan & City Maps</div>
+                  <DropLink label="Faridabad Master Plan 2031" page="master-plan" />
+                  <DropLink label="Maps & Connectivity" page="maps" />
+                  <DropLink label="Sector Explorer" page="maps" />
+                  <DropLink label="Resources & RERA Database" page="resources" />
+                  <div className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-teal-400">Project & Plot Research</div>
                   <a href="/plots-in-faridabad.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Plots in Faridabad · Research Guide</a>
                   <a href="/upcoming.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Upcoming Projects · Research Watch</a>
                   <a href="/plot-buying-checklist-haryana.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Plot Buying Checklist</a>
@@ -158,7 +158,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, setActivePage }) => 
                   <a href="/up.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Property Updates</a>
                 </div>
               </Dropdown>
-              <button onClick={() => navigate('resources')} className={linkClass('resources')}>Resources</button>
               <Dropdown label="More" active={['guides', 'tools'].includes(activePage)}>
                 <DropLink label="Buyer Guides" page="guides" />
                 <DropLink label="Tools & Calculators" page="tools" />
@@ -194,20 +193,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, setActivePage }) => 
                 {['Projects|projects','Cost Calculator|calculator','Payment Plan|payment-plan','Policy & Buyer Preferences|policy','Draw Results|draw-results','FAQs|faqs'].map(item => { const [label, hash] = item.split('|'); return <button key={hash} onClick={() => navigate('affordable-housing', hash)} className="block w-full text-left px-3 py-2 text-sm text-neutral-400 hover:text-teal-300">{label}</button>; })}
               </div>
             </details>
-            <details className="group rounded-lg">
-              <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-neutral-200">Master Plan <ChevronDown className="w-4 h-4" /></summary>
-              <div className="pl-3">
-                <button onClick={() => navigate('master-plan')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Master Plan 2031</button>
-                <button onClick={() => navigate('maps')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Maps & Connectivity</button>
-                <button onClick={() => navigate('maps')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Sector Explorer</button>
-              </div>
-            </details>
             <details className="group rounded-lg"><summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-neutral-200">Education & Research <ChevronDown className="w-4 h-4" /></summary><div className="pl-3 max-h-[60vh] overflow-y-auto">
+               <div className="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-teal-400">Master Plan & City Maps</div>
+               <button onClick={() => navigate('master-plan')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Faridabad Master Plan 2031</button>
+               <button onClick={() => navigate('maps')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Maps & Connectivity</button>
+               <button onClick={() => navigate('maps')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Sector Explorer</button>
+               <button onClick={() => navigate('resources')} className="block w-full text-left px-3 py-2 text-sm text-neutral-400">Resources & RERA Database</button>
               <a href="/plots-in-faridabad.html" className="block px-3 py-2 text-sm text-neutral-400">Plots in Faridabad</a><a href="/upcoming.html" className="block px-3 py-2 text-sm text-neutral-400">Upcoming Projects</a><a href="/plot-buying-checklist-haryana.html" className="block px-3 py-2 text-sm text-neutral-400">Plot Buying Checklist</a><a href="/ddjay-plots-haryana-guide.html" className="block px-3 py-2 text-sm text-neutral-400">DDJAY Plots Guide</a><a href="/property-in-sector-97-faridabad.html" className="block px-3 py-2 text-sm text-neutral-400">Sector 97 Property Guide</a><a href="/sector-80-faridabad-property.html" className="block px-3 py-2 text-sm text-neutral-400">Sector 80 Property Guide</a><a href="/sector-81-faridabad-property.html" className="block px-3 py-2 text-sm text-neutral-400">Sector 81 Property Guide</a><a href="/faridabad-live-distance-assistant.html" className="block px-3 py-2 text-sm text-neutral-400">Live Distance Assistant</a>
               <a href="/rera-guide-faridabad.html" className="block px-3 py-2 text-sm text-neutral-400">RERA Guide</a><a href="/rera-project-watch.html" className="block px-3 py-2 text-sm text-neutral-400">RERA Project Watch</a><a href="/rera-master-database.html" className="block px-3 py-2 text-sm text-neutral-400">RERA Master Database</a><a href="/rera-reconciliation-dashboard.html" className="block px-3 py-2 text-sm text-neutral-400">RERA Reconciliation Dashboard</a><a href="/rera-project-promoter.html" className="block px-3 py-2 text-sm text-neutral-400">RERA Promoter Directory</a><a href="/rera-approved-watch.html" className="block px-3 py-2 text-sm text-neutral-400">RERA Approved Watch</a><a href="/pre-rera-project-watch.html" className="block px-3 py-2 text-sm text-neutral-400">Pre-RERA Watch</a><a href="/applied-process-watch.html" className="block px-3 py-2 text-sm text-neutral-400">Applied Process Watch</a><a href="/applied-no-action-watch.html" className="block px-3 py-2 text-sm text-neutral-400">Applied – No Action Watch</a><a href="/rejected-rehearing-watch.html" className="block px-3 py-2 text-sm text-neutral-400">Rejected / Rehearing Watch</a>
               <a href="/property-documents-guide-haryana.html" className="block px-3 py-2 text-sm text-neutral-400">Property Documents Guide</a><a href="/affordable-vs-regular-housing-haryana.html" className="block px-3 py-2 text-sm text-neutral-400">Affordable vs Regular Housing</a><a href="/freehold-vs-leasehold-property.html" className="block px-3 py-2 text-sm text-neutral-400">Freehold vs Leasehold</a><a href="/oc-vs-cc-property.html" className="block px-3 py-2 text-sm text-neutral-400">OC vs CC</a><a href="/faridabad-vs-noida-greater-noida-property-investment.html" className="block px-3 py-2 text-sm text-neutral-400">Faridabad vs Noida</a><a href="/faridabad-master-plan-2031.html" className="block px-3 py-2 text-sm text-neutral-400">Master Plan 2031 Guide</a><a href="/faridabad-map-video-education.html" className="block px-3 py-2 text-sm text-neutral-400">Maps & Connectivity Education</a>
             </div></details>
-            <button onClick={() => navigate('resources')} className="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-neutral-300 hover:bg-neutral-800">Resources</button>
             <details className="group rounded-lg">
               <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-neutral-200">More <ChevronDown className="w-4 h-4" /></summary>
               <div className="pl-3">
