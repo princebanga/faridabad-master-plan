@@ -445,7 +445,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {ALL_PROJECTS.filter((project) => project.category !== 'Affordable').slice(0, 6).map((project) => (
+          {ALL_PROJECTS.filter((project) => ['emerald-highrise-97', 'bptp-skynest-80', 'dameera-city-121', 'aanandam-residency-89', 'emerald-gulmohar-maple-97', 'townfit-70', 'emerald-sector-87'].includes(project.id)).map((project) => (
             <motion.div
               key={project.id}
               whileHover={{ y: -5 }}
@@ -508,6 +508,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               </div>
             </motion.div>
           ))}
+          <a href="/4-bhk-flats-in-faridabad.html#projects" className="bg-gradient-to-br from-[#10243a] to-[#254b68] rounded-2xl border border-sky-900 overflow-hidden hover:shadow-xl transition-all flex flex-col group text-white">
+            <div className="aspect-[16/10] bg-gradient-to-br from-[#163b58] to-[#071525] flex items-center justify-center p-8">
+              <div className="text-center"><div className="text-xs font-bold uppercase tracking-[.18em] text-sky-200">Premium 4 BHK · Sector 88</div><div className="text-3xl font-extrabold mt-3">EMERALD<br/>HEIGHTS</div><div className="text-sm text-sky-100 mt-2">₹1.72 Cr – ₹2.12 Cr*</div></div>
+            </div>
+            <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div><h3 className="font-bold text-base">Emerald Heights · Sector 88</h3><p className="text-xs text-sky-100 mt-2">4 BHK apartments · 2,190 / 2,360 / 2,385 sq.ft. super area. Price and unit availability to be reconfirmed.</p></div>
+              <span className="text-xs font-bold text-teal-200">Explore 4 BHK details →</span>
+            </div>
+          </a>
+          <a href="/dreamscape-affordable-project.html" className="bg-gradient-to-br from-[#142b2a] to-[#0b171c] rounded-2xl border border-teal-900 overflow-hidden hover:shadow-xl transition-all flex flex-col group text-white">
+            <div className="aspect-[16/10] bg-gradient-to-br from-[#15534b] to-[#081b20] flex items-center justify-center p-8">
+              <div className="text-center"><div className="text-xs font-bold uppercase tracking-[.18em] text-teal-200">Affordable Housing · Sector 112</div><div className="text-3xl font-extrabold mt-3">DREAMSCAPE</div><div className="text-sm text-teal-100 mt-2">HRERA reference 4396</div></div>
+            </div>
+            <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div><h3 className="font-bold text-base">DREAMSCAPE · Sector 112</h3><p className="text-xs text-teal-100 mt-2">Affordable 2 BHK and 3 BHK project information with official HRERA documents and site layout.</p></div>
+              <span className="text-xs font-bold text-teal-200">View project page →</span>
+            </div>
+          </a>
         </div>
       </section>
 
