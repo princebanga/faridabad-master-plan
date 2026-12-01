@@ -238,6 +238,7 @@ const globalMenuHTML = `
                             <div class="sub-dropdown-content">
                                 <a href="freehold-vs-leasehold-property.html">Freehold vs Leasehold</a>
                                 <a href="oc-vs-cc-property.html">OC vs CC Explained</a>
+                                <a href="plots-in-faridabad.html">Plots in Faridabad · Research Guide</a>
                                 <a href="plot-buying-checklist-haryana.html">Plot Buying Checklist</a>
                                 <a href="property-documents-guide-haryana.html">Property Documents Checklist</a>
                                 <a href="ddjay-plots-haryana-guide.html">DDJAY Plot Guide</a>
