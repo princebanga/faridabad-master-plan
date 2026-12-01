@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Search, ArrowRight, ShieldCheck, MapPin, Building2, 
   Compass, FileText, BookOpen, Calculator, Download, ExternalLink,
