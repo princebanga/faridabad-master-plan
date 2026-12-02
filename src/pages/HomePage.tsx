@@ -52,6 +52,7 @@ const PROJECT_BANNER_IMAGES: Record<string, string> = {
   "emerald-gardenia-sector-97": "/assets/banners/Emerald Gardenia Sector 97.png",
   "bptp-skynest-80": "/assets/banners/BPTP Skynest.png",
   "emerald-highrise-97": "/assets/banners/Emerald High-rise sec-97.png",
+  "emerald-heights-88": "/assets/banners/Emerald Heights Sec-88 Faridabad.png",
   "emerald-sector-87": "/assets/banners/Emerald Low-rise Sec-87.png",
   "emerald-sector-109a": "/assets/banners/Residential Plots Sec-109A.png",
   "emerald-gulmohar-maple-97": "/assets/banners/Emerald Gulmohar Plots Sec-97.png",
