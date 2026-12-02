@@ -55,6 +55,7 @@ const PROJECT_BANNER_IMAGES: Record<string, string> = {
   "emerald-sector-87": "/assets/banners/Emerald Low-rise Sec-87.png",
   "emerald-sector-109a": "/assets/banners/Residential Plots Sec-109A.png",
   "emerald-gulmohar-maple-97": "/assets/banners/Emerald Gulmohar Plots Sec-97.png",
+  "townfit-70": "/assets/banners/TownFit Residential Plots Sec-70 Faridabad.png",
   "bhumika-mayfair-sector-114": "/assets/banners/BHUMIKA The Mayfair Plots.png",
   "mansha-senior-living-119": "/assets/banners/Mansha Senior living sec-119.png",
 };
