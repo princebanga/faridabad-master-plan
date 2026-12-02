@@ -57,7 +57,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
     configurations: ["Residential plots · illustrative 225 sq. yd. calculation basis"],
     keyHighlights: ["Upcoming plotted development near IMT Faridabad", "Indicative rate ₹1.10 lakh per sq. yd.; verify final written cost sheet", "Not yet RERA registered; do not make payments before valid registration"],
     description: "Preliminary information about the upcoming Emerald plotted development in Sector 109A, Faridabad. Indicative details only; the project is not yet RERA registered.",
-    image: "/assets/aistudio/Emerald-2BHK-Sector97_35e8ecca.png",
+    image: "/assets/banners/Residential Plots Sec-109A.png",
     projectUrl: "/emerald-sector-109a-faridabad-plots.html",
     contactPhone: "+919818811971",
     contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20verified%20details%20for%20Emerald%20Sector%20109A%20plots."
@@ -83,7 +83,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "RERA status must be checked independently; licence/layout approval is not the same as RERA registration"
     ],
     description: "Emerald Gardenia is a plotted development in Sector 97, Faridabad. The supplied layout shows 14.80 acres and 185 residential plots. Pricing and payment milestones are indicative and must be confirmed in the promoter's written cost sheet. Verify the current RERA registration status before booking.",
-    image: "/assets/aistudio/Emerald-2BHK-Sector97_35e8ecca.png",
+    image: "/assets/banners/Emerald Gardenia Sector 97.png",
     projectUrl: "/emerald-sector-97-faridabad-plots.html",
     contactPhone: "+919818811971",
     contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20the%20latest%20verified%20details%20for%20Emerald%20Gardenia%20Sector%2097."
@@ -109,7 +109,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Clubhouse, swimming pool, sports courts & landscaped open greens"
     ],
     description: "Emerald Highrise Residences is an upcoming residential landmark in Sector 97, Greater Faridabad. Designed with spacious 2 and 3 BHK homes, modern architectural facades, and generous 6-foot wide balconies, it bridges modern urban amenities with rapid expressway access.",
-    image: "/assets/aistudio/Emerald-3BHK-Sector97_2a8b9977.png",
+    image: "/assets/banners/Emerald High-rise sec-97.png",
     layoutPdf: "/assets/aistudio/price-list-97-2bhk_0d4a95cb.pdf",
     videoUrl: "https://youtu.be/Us-jzN8HXdk",
     paymentPlan: {
@@ -160,7 +160,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "3 mins from DPS and Shiv Nadar School, 10 mins from Amrita Hospital"
     ],
     description: "BPTP Skynest Towers in Sector 80 represents the ultra-luxury residential pinnacle of Greater Faridabad. Designed with 20 elevated sky lounges, all-weather indoor pool, fine dining restaurant, private suites, and seismic Zone V compliance.",
-    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
+    image: "/assets/banners/BPTP Skynest.png",
     virtualTour360: "https://www.bptp.com/skynest-360/index.html",
     pricingBreakdown: {
       bsp: "₹4.80 Crore onwards (Unit-specific quotation)",
@@ -234,7 +234,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Gated township with 24x7 security, underground utilities and community spaces"
     ],
     description: "DaMeera City in Sector 121 is a fully completed, ready-for-possession DDJAY residential plotted development. Having secured its Completion and Occupation Certificates, it offers buyers clear title, immediate plot demarcation, and high appreciation potential near the expressway.",
-    image: "/assets/aistudio/dameera-map-with-plot-numbers_d6d6dc14.jpeg",
+    image: "/assets/banners/Dameera City Sec-121.png",
     virtualTour360: "https://teliportme.com/embed/2585107",
     videoUrl: "https://www.youtube.com/embed/Sv3XyNjT0h4",
     contactPhone: "+919818301350",
@@ -362,7 +362,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Underground electrification, LED-lit wide roads, shopping arcade, and landscaped parks"
     ],
     description: "Emerald Gulmohar and Maple Floors combine freehold residential land plots with low-rise boutique builder floors in Sector 97. Backed by DDJAY policy benefits and approved HRERA registrations.",
-    image: "/assets/aistudio/Emerald-2BHK-Sector97_35e8ecca.png",
+    image: "/assets/banners/Emerald Gulmohar Plots Sec-97.png",
     virtualTour360: "https://teliportme.com/view/2592898",
     videoUrl: "https://www.youtube.com/embed/GIu0T7baRpI",
     projectUrl: "/gulmohar-maple.html",
@@ -390,7 +390,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Surrounded by active hubs like Propex City, Silicon Valley, and DND-KMP link"
     ],
     description: "Townfit 70 is an expansive 102-acre plotted township in Sector 70, IMT Faridabad. Anchored by an 8-acre central park, wide dual-lane avenues, and immediate proximity to the Delhi Metro and expressway bypass.",
-    image: "/assets/aistudio/townfit-layout_170f72d4.pdf",
+    image: "/assets/banners/TownFit Residential Plots Sec-70 Faridabad.png",
     layoutPdf: "/assets/aistudio/townfit-layout_170f72d4.pdf",
     virtualTour360: "https://teliportme.com/view/2592898",
     videoUrl: "https://www.youtube.com/embed/TL2Abh_JxvA",
@@ -527,7 +527,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Check the latest Haryana RERA extension order and project documents before booking"
     ],
     description: "Emerald Heights in Sector 88 is featured for premium 4 BHK apartment enquiries. The published configurations are 2,190, 2,360 and 2,385 sq.ft. super area. Pricing is indicative; verify the exact unit, availability, current RERA status and written cost sheet.",
-    image: "/assets/aistudio/Emerald-3BHK-Sector97_2a8b9977.png",
+    image: "/assets/banners/Emerald Heights Sec-88 Faridabad.png",
     projectUrl: "https://uniproprealtors.com/property/emerald-heights",
     contactPhone: "+919818811971",
     contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20current%204%20BHK%20availability%20and%20cost%20for%20Emerald%20Heights%20Sector%2088."
@@ -553,7 +553,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Basement car parking: ₹6,00,000 | Multiple payment plans (CLP, Flexi, 25:25:25:25)"
     ],
     description: "Mansha Senior Living in Sector 119 offers dedicated 3 and 4 BHK residential apartments tailored for comfortable multigenerational and senior living, located along the southern growth corridor towards Jewar Airport.",
-    image: "/assets/aistudio/true-habitat-mq3_3bhk_affordable_flats_in_Faridabad_5426987b.jpeg",
+    image: "/assets/banners/Mansha Senior living sec-119.png",
     pricingBreakdown: {
       bsp: "3 BHK (1,570 sq.ft.): ₹1,01,26,500 | 4 BHK (2,032 sq.ft.): ₹1,31,06,400 after inaugural concession",
       parking: "Basement parking: ₹6.00 Lakh",
@@ -581,7 +581,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Directly adjacent to Modern Delhi Public School (MDPS)"
     ],
     description: "Emerald Sector 87 features low-rise luxury floors in a 32-acre secure campus, providing villa-like privacy, private elevators, and dual dedicated car parkings.",
-    image: "/assets/aistudio/Emerald-3BHK-Sector97_2a8b9977.png",
+    image: "/assets/banners/Emerald Low-rise Sec-87.png",
     virtualTour360: "https://teliportme.com/view/2582348",
     contactPhone: "+919818811971",
     contactWa: "https://wa.me/919818811971?text=I%20am%20interested%20in%20Emerald%20Sector%2087%20Pre-Launch%20Deal.",
@@ -629,7 +629,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Confirm current cost sheet, plot area and availability in writing"
     ],
     description: "Bhumika – The Mayfair is a residential plotted colony in Sector 114, Faridabad. The HRERA promoter of record is Gyantech Services India Private Limited. Price is indicative and EDC/IDC are additional; verify the official record and latest cost sheet.",
-    image: "/assets/aistudio/dameera-map-with-plot-numbers_d6d6dc14.jpeg",
+    image: "/assets/banners/BHUMIKA The Mayfair Plots.png",
     projectUrl: "/bhumika-the-mayfair-sector-114-faridabad-plots.html",
     reraUrl: "https://haryanarera.gov.in/view_project/searchprojectDetail/4340",
     contactPhone: "+919818811971",
