@@ -59,8 +59,18 @@ export default function App() {
         path.includes('mansha')
       ) {
         setActivePage('properties');
-        
-        // Match specific project if in URL
+
+        // Resolve direct project links such as /properties?project=townfit-70.
+        // GitHub Pages serves the SPA fallback (404.html) while preserving this URL.
+        const requestedProjectId = params.get('project');
+        if (requestedProjectId) {
+          const requestedProject = ALL_PROJECTS.find(item => item.id === requestedProjectId);
+          setSelectedProject(requestedProject ?? null);
+        } else if (path === '/properties' || path === '/properties/') {
+          setSelectedProject(null);
+        }
+
+        // Match legacy project URLs by their pathname
         if (path.includes('emerald') || path.includes('97')) {
           const p = ALL_PROJECTS.find(item => item.id === 'emerald-highrise-97');
           if (p) setSelectedProject(p);
@@ -165,7 +175,8 @@ export default function App() {
               <MasterPlanPage onNavigate={handleNavigate} />
             )}
             {activePage === 'properties' && (
-              <PropertiesPage 
+              <PropertiesPage
+                initialProjectId={new URLSearchParams(window.location.search).get('project') || undefined}
                 selectedProjectFromHome={selectedProject} 
                 onClearSelectedProject={() => setSelectedProject(null)} 
               />
