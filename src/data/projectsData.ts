@@ -268,7 +268,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Construction-Linked Payment Plan (CLP) tied to superstructure progress"
     ],
     description: "Adore Legend-II is an approved affordable housing development in Sector 119, Faridabad. Situated on a 5.54-acre footprint with parks, vehicle parking, club facility, and dual lifts per tower.",
-    image: "/assets/aistudio/Emerald-2BHK-Sector97_35e8ecca.png",
+    image: "/images/Adore Legend 2 Affordable housing sec-119.png",
     projectUrl: "/adore-legend-ii-sector-119-faridabad.html",
     layoutPdf: "/assets/aistudio/adore-legend-ii-sector-119-brochure_d2e701a5.html",
     paymentPlan: {
@@ -304,7 +304,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Official zoning plans, building elevation, and layout uploaded with HRERA"
     ],
     description: "Adore Legend V in Sector 119 represents one of the largest affordable group housing developments in Haryana, bringing 1,988 modern residences and an integrated commercial shopping arcade to the rapidly expanding Sector 119 corridor.",
-    image: "/assets/aistudio/true-habitat-mq4_3bhk_affordable_flats_in_Faridabad_c5bbeb66.jpeg",
+    image: "/images/Adore legend 5 Affordable housing sec-119.png",
     projectUrl: "/adore-legend-v-sector-119-faridabad.html",
     contactPhone: "+919818301350",
     contactWa: "https://wa.me/919818301350?text=Hi%2C%20please%20share%20details%20for%20Adore%20Legend%20V%20Sector%20119.",
@@ -364,7 +364,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Underground electrification, LED-lit wide roads, shopping arcade, and landscaped parks"
     ],
     description: "Emerald Gulmohar and Maple Floors combine freehold residential land plots with low-rise boutique builder floors in Sector 97. Backed by DDJAY policy benefits and approved HRERA registrations.",
-    image: "/assets/banners/Emerald Gulmohar Plots Sec-97.png",
+    image: "/images/Emerald Maple Sector-97.png",
     virtualTour360: "https://teliportme.com/view/2592898",
     videoUrl: "https://www.youtube.com/embed/GIu0T7baRpI",
     projectUrl: "/gulmohar-maple.html",
@@ -419,7 +419,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Current licence, completion/occupation certificate and inventory status must be verified separately"
     ],
     description: "Silicon Valley is a plotted development in Village Mujeri, Sector 70, Faridabad, promoted by M/S BRICKKLIN LLP. The Haryana RERA record lists the registered project name as “SILLICON VALLEY”, registration number HRERA-PKL-FBD-311-2022, project ID RERA-PKL-1042-2022, with approval dated 13-May-2022. RERA registration does not by itself confirm a licence, completion certificate, occupation certificate or current plot availability.",
-    image: "/assets/aistudio/anantya-true-habitat-sector-110a-faridabad-site_0be08361.jpg",
+    image: "/images/Sillicon Valley Plots Sec-70.png",
     projectUrl: "/silicon-valley-project.html",
     layoutPdf: "/assets/aistudio/siliconValley_9e8c34c8.pdf",
     virtualTour360: "https://teliportme.com/view/2593980",
@@ -605,7 +605,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
       "Verified land title and sanctioned layout plan available on HRERA portal"
     ],
     description: "107th Avenue is an officially registered plotted development in Sector 107, Badrola, Faridabad, offering freehold plot ownership with verified RERA compliance.",
-    image: "/assets/aistudio/dameera-map-with-plot-numbers_d6d6dc14.jpeg",
+    image: "/images/Avenue 107th Plots Sec-107'.png",
     projectUrl: "/107th-avenue-sector-107-faridabad-plots.html",
     contactPhone: "+919818811971",
     contactWa: "https://wa.me/919818811971?text=Hi%2C%20please%20share%20107th%20Avenue%20Sector%20107%20plots%20information.",
