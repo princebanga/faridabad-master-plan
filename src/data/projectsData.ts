@@ -269,6 +269,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
     ],
     description: "Adore Legend-II is an approved affordable housing development in Sector 119, Faridabad. Situated on a 5.54-acre footprint with parks, vehicle parking, club facility, and dual lifts per tower.",
     image: "/assets/aistudio/Emerald-2BHK-Sector97_35e8ecca.png",
+    projectUrl: "/adore-legend-ii-sector-119-faridabad.html",
     layoutPdf: "/assets/aistudio/adore-legend-ii-sector-119-brochure_d2e701a5.html",
     paymentPlan: {
       type: "Construction-Linked Plan (CLP)",
@@ -304,6 +305,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
     ],
     description: "Adore Legend V in Sector 119 represents one of the largest affordable group housing developments in Haryana, bringing 1,988 modern residences and an integrated commercial shopping arcade to the rapidly expanding Sector 119 corridor.",
     image: "/assets/aistudio/true-habitat-mq4_3bhk_affordable_flats_in_Faridabad_c5bbeb66.jpeg",
+    projectUrl: "/adore-legend-v-sector-119-faridabad.html",
     contactPhone: "+919818301350",
     contactWa: "https://wa.me/919818301350?text=Hi%2C%20please%20share%20details%20for%20Adore%20Legend%20V%20Sector%20119.",
     coordinates: { x: 675.0, y: 355.0 }
@@ -418,6 +420,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
     ],
     description: "Silicon Valley is a plotted development in Village Mujeri, Sector 70, Faridabad, promoted by M/S BRICKKLIN LLP. The Haryana RERA record lists the registered project name as “SILLICON VALLEY”, registration number HRERA-PKL-FBD-311-2022, project ID RERA-PKL-1042-2022, with approval dated 13-May-2022. RERA registration does not by itself confirm a licence, completion certificate, occupation certificate or current plot availability.",
     image: "/assets/aistudio/anantya-true-habitat-sector-110a-faridabad-site_0be08361.jpg",
+    projectUrl: "/silicon-valley-project.html",
     layoutPdf: "/assets/aistudio/siliconValley_9e8c34c8.pdf",
     virtualTour360: "https://teliportme.com/view/2593980",
     contactPhone: "+919818811971",
