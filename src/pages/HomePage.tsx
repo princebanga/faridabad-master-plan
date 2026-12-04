@@ -55,8 +55,12 @@ const PROJECT_BANNER_IMAGES: Record<string, string> = {
   "emerald-heights-88": "/assets/banners/Emerald Heights Sec-88 Faridabad.png",
   "emerald-sector-87": "/assets/banners/Emerald Low-rise Sec-87.png",
   "emerald-sector-109a": "/assets/banners/Residential Plots Sec-109A.png",
-  "emerald-gulmohar-maple-97": "/assets/banners/Emerald Gulmohar Plots Sec-97.png",
+  "emerald-gulmohar-maple-97": "/images/Emerald Maple Sector-97.png",
   "townfit-70": "/assets/banners/TownFit Residential Plots Sec-70 Faridabad.png",
+  "silicon-valley-70": "/images/Sillicon Valley Plots Sec-70.png",
+  "adore-legend-ii-119": "/images/Adore Legend 2 Affordable housing sec-119.png",
+  "adore-legend-v-119": "/images/Adore legend 5 Affordable housing sec-119.png",
+  "107th-avenue-107": "/images/Avenue 107th Plots Sec-107'.png",
   "bhumika-mayfair-sector-114": "/assets/banners/BHUMIKA The Mayfair Plots.png",
   "mansha-senior-living-119": "/assets/banners/Mansha Senior living sec-119.png",
 };
