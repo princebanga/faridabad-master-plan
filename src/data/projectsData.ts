@@ -407,6 +407,7 @@ export const ALL_PROJECTS: PropertyProject[] = [
     category: "Plots",
     price: "Contact for current price",
     status: "HRERA Registered – Approved",
+    configurations: ["Residential plots"],
     reraNumber: "HRERA-PKL-FBD-311-2022 (Project ID RERA-PKL-1042-2022)",
     keyHighlights: [
       "HRERA project registration approved; certificate issued on 13-May-2022",
