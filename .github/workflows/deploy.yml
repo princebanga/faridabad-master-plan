@@ -35,6 +35,12 @@ jobs:
       - name: Build React website
         run: npm run build
 
+      # GitHub Pages is static hosting. Publish the SPA entry point as 404.html
+      # so direct visits and refreshes on React routes (for example /properties?project=...)
+      # load the app while preserving the original URL and query string.
+      - name: Create SPA fallback for GitHub Pages
+        run: cp dist/index.html dist/404.html
+
       - name: Preserve custom domain
         run: echo "faridabadmasterplan.in" > dist/CNAME
 
