@@ -140,10 +140,18 @@ export default function App() {
   };
 
   const handleSelectProject = (project: PropertyProject) => {
+    // Prefer the dedicated project page when one is configured. These standalone
+    // pages are also the canonical destinations used by the site navigation.
+    if (project.projectUrl) {
+      window.location.assign(project.projectUrl);
+      return;
+    }
+
+    // Keep the in-app project detail route consistent and reload-safe.
     setSelectedProject(project);
     setActivePage('properties');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    window.history.pushState({ page: 'properties' }, '', `/properties?project=${project.id}`);
+    window.history.pushState({ page: 'properties' }, '', `/properties/?project=${encodeURIComponent(project.id)}`);
   };
 
   return (
