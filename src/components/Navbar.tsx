@@ -155,6 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, setActivePage }) => 
                   <a href="/bptp-skynest-sector-80-faridabad.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">BPTP SkyNest · Sector 80</a>
                   <a href="/mansha-senior-living-sector-119-faridabad.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Mansha Senior Living · Sector 119</a>
                   <a href="/silicon-valley-project.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Silicon Valley Project</a>
+                  <a href="/ellington-86-sector-86-faridabad.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Ellington 86 · Sector 86</a>
                   <a href="/mdps.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">MDPS Reference</a>
                   <a href="/emerald1.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">Emerald Project Information</a>
                   <a href="/dameera1.html" className="block rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-800">DaMeera City Additional Information</a>
