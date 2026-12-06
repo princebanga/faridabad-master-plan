@@ -243,7 +243,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.06] text-balance"
           >
-            Faridabad Property &amp; Master Plan. <br />
+            Faridabad Real Estate, Flats, Plots &amp; Master Plan. <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-emerald-200 to-amber-200">
               Clear, verified, and complete.
             </span>
@@ -255,8 +255,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
             transition={{ duration: 0.8, delay: 0.2 }}
             className="max-w-2xl mx-auto text-base sm:text-lg text-neutral-300 font-normal leading-relaxed text-balance"
           >
-            Explore Faridabad’s Master Plan 2031, Haryana RERA public records, residential plots, 3 & 4 BHK homes, project details and practical buyer due-diligence guides.
+            Explore flats and residential plots in Faridabad, upcoming property projects, 3 & 4 BHK homes, Haryana RERA public records, sector-wise connectivity and the Faridabad Master Plan 2031. Compare locations and check project documents before making a property decision.
           </motion.p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
+            <a href="/upcoming.html" className="rounded-full border border-teal-400/40 bg-teal-400/10 px-4 py-2 text-teal-200 hover:bg-teal-400/20">Upcoming Projects in Faridabad</a>
+            <a href="/flats-in-faridabad.html" className="rounded-full border border-white/15 px-4 py-2 text-neutral-200 hover:bg-white/10">Flats in Faridabad</a>
+            <a href="/plots-in-faridabad.html" className="rounded-full border border-white/15 px-4 py-2 text-neutral-200 hover:bg-white/10">Plots in Faridabad</a>
+            <a href="/rera-project-watch.html" className="rounded-full border border-white/15 px-4 py-2 text-neutral-200 hover:bg-white/10">Haryana RERA Project Watch</a>
+          </div>
 
           {/* Master Search Bar with Live Typeahead Results */}
           <motion.div 
