@@ -178,6 +178,7 @@ const globalMenuHTML = `
                                 <a href="runningprojects.html">Ongoing Group Housing Projects</a>
                                 <a href="aanandam-residency-sector-89-faridabad.html">Aanandam Residency – Sector 89</a>
                                 <a href="tarang-atlantis-sector-31-faridabad.html">Tarang Atlantis – Sector 31 (3 &amp; 4 BHK + Resale)</a>
+                                <a href="klj-imperial-b10-sector-77-faridabad.html">KLJ The Imperial B10 · Sector 77 · Ready to Move</a>
                                 <a href="emerald-sector-87-faridabad.html">Emerald Low-Rise · Sector 87 · MDPS Side</a>
                                 <a href="upcoming-emerald-high-rise-2bhk-3bhk.html">Emerald Highrise · Sector 97</a>
                             </div>
@@ -306,6 +307,7 @@ const globalMenuHTML = `
         <a href="3-bhk-flats-in-faridabad.html">🏠 3 BHK Flats in Faridabad</a>
         <a href="4-bhk-flats-in-faridabad.html">✨ Premium 4 BHK Flats in Faridabad</a>
         <a href="tarang-atlantis-sector-31-faridabad.html">🚇 Tarang Atlantis – Sector 31</a>
+        <a href="klj-imperial-b10-sector-77-faridabad.html">🏙️ KLJ The Imperial B10 · Sector 77</a>
         <a href="emerald-sector-87-faridabad.html">🏢 Emerald Low-Rise · Sector 87 · MDPS Side</a>
         <a href="upcoming-emerald-high-rise-2bhk-3bhk.html">🏙️ Emerald Highrise · Sector 97</a>
         <a href="4-bhk-flats-in-faridabad.html#projects">✨ Emerald Heights · Sector 88 · 4 BHK</a>
