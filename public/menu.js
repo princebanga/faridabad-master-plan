@@ -141,6 +141,7 @@ const globalMenuHTML = `
                     <a href="javascript:void(0)" class="dropbtn">Plots ▾</a>
                     <div class="dropdown-content">
                         <div class="sub-dropdown">
+                            <a href="emerald-projects-faridabad.html">Emerald Projects in Faridabad · All Developments</a>
                             <a href="javascript:void(0)">Ongoing Plot Projects <span class="sub-arrow">▸</span></a>
                             <div class="sub-dropdown-content">
                                 <a href="dameera.html">DaMeera City · Sector 121</a>
