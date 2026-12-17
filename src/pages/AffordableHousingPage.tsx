@@ -52,14 +52,14 @@ export const AffordableHousingPage: React.FC<AffordableHousingPageProps> = ({ on
   const [projectSearch, setProjectSearch] = useState('');
 
   useEffect(() => {
-    document.title = 'Affordable Flats in Faridabad | Projects, Cost Calculator & Haryana Policy';
+    document.title = 'Upcoming Affordable Housing in Faridabad | DREAMSCAPE Sector 112';
     let description = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
     if (!description) {
       description = document.createElement('meta');
       description.name = 'description';
       document.head.appendChild(description);
     }
-    description.content = 'Compare affordable housing projects in Faridabad, check Haryana RERA references, understand eligibility and 1st–4th preferences, review draw lists and estimate flat cost with an interactive calculator.';
+    description.content = 'As of 17 December 2026, DREAMSCAPE in Sector 112 is the only project currently listed under upcoming affordable housing in Faridabad. Check HRERA reference 4396, official documents, Haryana policy and buyer guidance.';
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
       canonical = document.createElement('link');
@@ -83,7 +83,9 @@ export const AffordableHousingPage: React.FC<AffordableHousingPageProps> = ({ on
   }, [carpetArea, balconyArea, extraCharges, gstEnabled, parkingEnabled]);
 
   const projects = useMemo(() => ALL_PROJECTS
-    .filter(project => project.category === 'Affordable')
+    // This directory is specifically the CURRENT UPCOMING affordable list.
+    // Historical/completed affordable projects remain on their own pages and in draw records.
+    .filter(project => project.id === 'dreamscape-affordable-4396')
     .filter(project => `${project.name} ${project.sector} ${project.developer}`.toLowerCase().includes(projectSearch.toLowerCase())),
     [projectSearch]);
 
@@ -126,7 +128,7 @@ export const AffordableHousingPage: React.FC<AffordableHousingPageProps> = ({ on
               Affordable homes.<br /><span className="bg-gradient-to-r from-teal-200 via-cyan-300 to-blue-300 bg-clip-text text-transparent">Clear decisions.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-              Explore Haryana affordable housing projects in Faridabad, understand the policy, compare published project information and estimate your budget — with facts and verification links in one place.
+              As of 17 December 2026, DREAMSCAPE in Sector 112 is the only project currently listed in our upcoming affordable housing directory for Faridabad. Older projects such as Anantya and Maulshree Heights are not presented as upcoming launches here. We also provide Haryana policy guidance, cost-planning tools and historical draw information.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-teal-300 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-[0_12px_45px_rgba(45,212,191,.16)] transition hover:-translate-y-1 hover:bg-teal-200">Explore projects <ArrowRight className="h-4 w-4" /></a>
@@ -172,7 +174,7 @@ export const AffordableHousingPage: React.FC<AffordableHousingPageProps> = ({ on
       <section id="projects" className="scroll-mt-24 border-y border-white/10 bg-[#0b1421] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-3xl"><div className="text-[10px] font-black uppercase tracking-[.22em] text-teal-300">The project directory</div><h2 className="mt-3 text-3xl font-black tracking-[-.045em] text-white sm:text-5xl">Affordable housing projects<br /><span className="text-slate-400">in Faridabad</span></h2><p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">A growing directory of policy-based housing projects. Project status, application windows, draw outcomes, inventory and prices are not interchangeable — check the project record and current documents before making a decision.</p></div>
+            <div className="max-w-3xl"><div className="text-[10px] font-black uppercase tracking-[.22em] text-teal-300">The project directory</div><h2 className="mt-3 text-3xl font-black tracking-[-.045em] text-white sm:text-5xl">Affordable housing projects<br /><span className="text-slate-400">in Faridabad</span></h2><p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">Current upcoming affordable project listing, with Haryana policy guidance and buyer verification resources. Project status, application windows, draw outcomes, inventory and prices are not interchangeable — check the project record and current documents before making a decision.</p></div>
             <div className="w-full md:max-w-xs"><label htmlFor="affordable-project-search" className="mb-2 block text-[10px] font-extrabold uppercase tracking-[.16em] text-slate-400">Find a project</label><div className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3"><MapPin className="h-4 w-4 text-teal-300" /><input id="affordable-project-search" value={projectSearch} onChange={e => setProjectSearch(e.target.value)} placeholder="Project, sector or developer" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500" /></div></div>
           </div>
 
@@ -339,7 +341,7 @@ export const AffordableHousingPage: React.FC<AffordableHousingPageProps> = ({ on
           <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"><div className="max-w-2xl"><div className="text-[10px] font-black uppercase tracking-[.2em] text-teal-200">Talk to our team</div><h2 className="mt-3 text-3xl font-black tracking-[-.04em] text-white">Need help understanding an affordable project?</h2><p className="mt-3 text-sm leading-7 text-slate-300">Share the project name or your question. We can help you review the public information and identify what still needs verification.</p></div><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-teal-300 px-6 py-4 text-sm font-extrabold text-slate-950 shadow-lg transition hover:-translate-y-1 hover:bg-teal-200"><MessageCircle className="h-4 w-4" /> WhatsApp +91 98188 11971 <ArrowUpRight className="h-4 w-4" /></a></div>
         </div>
       </section>
-      <div className="border-t border-white/10 px-4 py-5 text-center text-[10px] leading-5 text-slate-500">Faridabad Master Plan · Affordable Housing Information Hub · Last content review: 3 November 2026 · Verify current records and terms with the relevant authority and promoter.</div>
+      <div className="border-t border-white/10 px-4 py-5 text-center text-[10px] leading-5 text-slate-500">Faridabad Master Plan · Affordable Housing Information Hub · Upcoming affordable list reviewed: 17 December 2026 · Verify current records and terms with the relevant authority and promoter.</div>
     </main>
   );
 };
