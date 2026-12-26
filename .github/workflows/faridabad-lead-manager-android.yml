@@ -25,6 +25,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/workflows/faridabad-lead-manager-android.yml
+            FaridabadLeadManager-source-v0.3.0.tar.gz.part1
+            FaridabadLeadManager-source-v0.3.0.tar.gz.part2
+          sparse-checkout-cone-mode: false
 
       - name: Reassemble app source archive
         run: |
