@@ -1,0 +1,80 @@
+name: Faridabad AI Lead Manager Android Build
+
+on:
+  push:
+    branches:
+      - "app/**"
+    paths:
+      - "FaridabadLeadManager-source-v0.3.0.tar.gz.part*"
+      - ".github/workflows/faridabad-lead-manager-android.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "FaridabadLeadManager-source-v0.3.0.tar.gz.part*"
+      - ".github/workflows/faridabad-lead-manager-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile, lint and test Android app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            .github/workflows/faridabad-lead-manager-android.yml
+            FaridabadLeadManager-source-v0.3.0.tar.gz.part1
+            FaridabadLeadManager-source-v0.3.0.tar.gz.part2
+          sparse-checkout-cone-mode: false
+
+      - name: Reassemble app source archive
+        run: |
+          cat FaridabadLeadManager-source-v0.3.0.tar.gz.part1 FaridabadLeadManager-source-v0.3.0.tar.gz.part2 > /tmp/faridabad-lead-manager.tar.gz
+          tar -tzf /tmp/faridabad-lead-manager.tar.gz
+          tar -xzf /tmp/faridabad-lead-manager.tar.gz
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages
+        run: |
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Run unit tests, lint and assemble APK
+        run: gradle -p FaridabadLeadManager testDebugUnitTest lintDebug assembleDebug --no-daemon --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Faridabad-AI-Lead-Manager-v0.3.0-debug-apk
+          path: FaridabadLeadManager/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Android lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Faridabad-AI-Lead-Manager-lint-report
+          path: FaridabadLeadManager/app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+          retention-days: 14
